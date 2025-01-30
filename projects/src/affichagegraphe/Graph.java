@@ -1,40 +1,50 @@
 package affichagegraphe;
 
-import java.util.List;
+import java.util.*;
 
-public class Graph implements Node {
-    private Node start;
-    private Node end;
-    private List<Node> graph;
+public class Graph {
 
-    public Graph(List<Noeud> plan) {
-        this.graph = plan;
-        this.start = plan.get(0); 
-        this.end = plan.get(plan.size() - 1);  
+    private Map<Integer, Node> nodes;
+    private List<Edge> edges;
+
+    public Graph() {
+        this.nodes = new HashMap<>();
+        this.edges = new ArrayList<>();
     }
 
-    public Noeud getStart() {
-        return this.start;
+    public void addNode(Node node) {
+        nodes.put(node.getId(), node);
     }
 
-    public Noeud getEnd() {
-        return this.end;
-    }
+    public void addEdge(int sourceId, int destinationId) {
+        Node source = nodes.get(sourceId);
+        Node destination = nodes.get(destinationId);
 
-    public Noeud getNode(int index) {
-        return this.graph.get(index);
-    }
-
-    public void showGraph() {
-        for (int i = 0; i < graph.size(); i++) {
-            Noeud currentNode = graph.get(i);
-            if (currentNode != null) {
-                System.out.println(i);
-                System.out.println("->");
-            } else {
-                System.out.println(i);
-                System.out.println("|_");
-            }
+        if (source == null || destination == null) {
+            throw new IllegalArgumentException("Source or destination node not found");
         }
+
+        edges.add(new Edge(source, destination));
+    }
+
+    public Node getNode(int id) {
+        return nodes.get(id);
+    }
+
+    public List<Edge> getEdges() {
+        return edges;
+    }
+
+    public Map<Integer, Node> getNodes() {
+        return nodes;
+    }
+
+    @Override
+    public String toString() {
+        return "Graph{" +
+                "nodes=" + nodes.values() +
+                ", edges=" + edges +
+                '}';
     }
 }
+
