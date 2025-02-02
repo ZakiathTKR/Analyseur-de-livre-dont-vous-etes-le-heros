@@ -75,7 +75,7 @@ public class Parser {
                 node.addNode(nodeObject);
 
                 if (instanceGraph.getNodes().get(destinationID) == null){
-                   instanceGraph.addNode(new Node(destinationId, ""));
+                   instanceGraph.addNode(new Node(destinationId, " "));
                 }
             }
 
