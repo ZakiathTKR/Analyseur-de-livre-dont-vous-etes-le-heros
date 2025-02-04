@@ -20,7 +20,7 @@ package graphes;
 
     @Override
     public String toString(){
-        return "Edge : " + sourceNode + " vers " + destinationNode;
+        return "Edge to : " + destinationNode;
     }
 
  }
