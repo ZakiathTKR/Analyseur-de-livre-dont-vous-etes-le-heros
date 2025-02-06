@@ -34,7 +34,7 @@ public class Parser {
         Graph instanceGraph = new Graph();
 
         Pattern patternNumber  = Pattern.compile("^\\s*(\\d+)\\s*$");  // cette ligne nous permet de detecter les lignes qui contiennent uniqument que des numeros, le numeros des paragraphes. 
-        Pattern patternEdge = Pattern.compile ("rendez-vous au (\\d+)"); 
+        Pattern patternEdge = Pattern.compile ("rendez-vous au (\\d+)" ,  Pattern.CASE_INSENSITIVE); 
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))){
             String row; 
