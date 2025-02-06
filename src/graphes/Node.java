@@ -1,9 +1,14 @@
 package graphes;
 import java.util.*;
 public class Node {
-    /*  id : le numero du paragraphe
-        description : le contenu du texte
-    */
+   /**
+     * La classe Node représente un paragraphe dans un livre.
+     * Chaque nœud est identifié par un numéro unique et contient une description.
+     * @param id représente le numéro d'un paragraphe.
+     * @param description est le contenu textuel d'un paragraphe.
+     * @param edges est la liste des liens(arêtes) vers d'autres pargraphes.
+     * @author TOUKOUROU Zakiath
+     */
     private  int id;
     private String description;
     private List<Edge> edges;
