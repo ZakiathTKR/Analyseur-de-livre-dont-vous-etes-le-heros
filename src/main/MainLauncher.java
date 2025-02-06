@@ -18,7 +18,7 @@ public class MainLauncher{
     public static void main (String[] args){
 
         try{
-            Graph launchGraph = Parser.ParserFile("/home/gle241/Documents/unicaen/l2Info/conceptionLogicielle/analyseur-de-ldveh/books/df-06-le-labyrinthe-de-la-mort.txt");
+            Graph launchGraph = Parser.ParserFile("../books/df-06-le-labyrinthe-de-la-mort.txt");
 
             for(Map.Entry<Integer, Node> entry : launchGraph.getNodes().entrySet() ){
                 System.out.println("Nodes : " +entry.getKey());
