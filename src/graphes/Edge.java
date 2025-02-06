@@ -1,5 +1,12 @@
 package graphes;
-    // une arete est un lien partant d'un noeud de depart et allant vers un noeud d'arrivée. 
+    /**
+     * Une arête représente un lien entre deux nœuds dans un graphe.
+     * Elle part d'un nœud source et mène à un nœud de destination.
+     * Cette classe permet de modéliser les connexions entre paragraphes.
+     * @param sourceNode Identifiant du nœud de départ.
+     * @param destinationNode Identifiant du nœud d'arrivée.
+     * @author TOUKOUROU Zakiath
+     */
  public class Edge {
 
     private int sourceNode; 
