@@ -7,10 +7,10 @@
   <property name="analyseur-de-ldveh.lib.dir" value="lib"/>
 
   <!-- Définition du classpath pour inclure les bibliothèques .jar -->
-  <path id="analyseur-de-ldveh.classpath">
-    <fileset dir="${analyseur-de-ldveh.lib.dir}">
+<path id="analyseur-de-ldveh.classpath">
+   <!-- <fileset dir="${analyseur-de-ldveh.lib.dir}">
       <include name="*.jar"/>
-    </fileset>
+    </fileset> -->
     <pathelement location="${analyseur-de-ldveh.build.dir}"/>
   </path>
 
