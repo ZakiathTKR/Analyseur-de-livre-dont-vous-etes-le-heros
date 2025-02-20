@@ -1,35 +1,19 @@
-package parse; 
+package parser;
 
-import graphes.Node;
 import graphes.Graph;
-import graphes.Edge;
+import model.Node;
 
-import java.io.*; // cette bibliotheque nous permettra de gerer les entrees et sorties de notre fichier
-import java.util.*; // Pour l'import des differents utilitaires
-import java.util.regex.Matcher; // pour la recherche avec expressions regulieres
-import java.util.regex.Pattern; // pour la defintion d'expression regulieres. 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 
 public class Parser {
 
-    /**
-     * la classe Parser est la classe qui doit contenir la methode ParserFile qui nous permettra de 
-     * parser un fichier afin de recuperer les elements dont nous avons besoin. 
-     * 
-     * @param filePath , qui est le chemin relatif ou absolue de notre livre
-     * BufferedReader est cette classe qui nous permet de lire les ligne de notre fichier
-     * @param reader stocke les lignes.
-     * @param row est utilisé pour stocker les lignes que le BufferedReader aura lu. 
-     * @param textParagraphBuilder nous permet de construire tout le texte contenu dans notre paragraphe. 
-     * @param currentId pour pouvoir stocker l'identifiant du parametre courant 
-     * on l'initialise a -1 quand il n'ya aucun paragraph. et un autre numero s'il s'yavait un paragraphe en cours
-     * static parce qu'elle est propre a la classe Parser
-     * pour les expressions regulieres : se referer à https://blog.paumard.org/cours/java-api/chap03-expression-regulieres-mise-en-oeuvre.html
-     * 
-     *
-     * @author Donne bright komi Gle 
-     */
-    
-    public static Graph ParserFile(String filePath) throws IOException{
+/*
+    public static Graph parseFile(String filePath) throws IOException{
 
         Graph instanceGraph = new Graph();
 
@@ -68,11 +52,8 @@ public class Parser {
                 // tant qu' on trouve un lien dans le texte (le paragraphe)
 
                 while (matcher.find()){
-                    /**
-                    * ici, tant qu'on trouve un lien dans le paragraphe
-                    * on recupere l'identifiant de destination du lien
-                    * et si le noeud de destination  n'est pas dans le graph, on le cree avec un contenu vide
-                    */
+
+
                     int destinationNode = Integer.parseInt(matcher.group(1)); 
                     Edge edgeObject = new Edge(node.getId(), destinationNode); 
                     node.addEdge(edgeObject);
@@ -85,5 +66,5 @@ public class Parser {
             }
         return instanceGraph;
 
-    }
+    }*/
 }
