@@ -62,7 +62,7 @@ public class Node {
 
     @Override
     public String toString(){
-        return " (Un Noeud : " +this.id + "et " +this.text + ")" ;
+        return  ""+this.id ;
     }
 
 

@@ -23,6 +23,7 @@ public class Edge {
      * @return this.sourceNode, le noeud source
      */
     public Node getSourceNode() {
+
         return this.sourceNode;
     }
     /**
@@ -30,15 +31,19 @@ public class Edge {
      * @return this.destinationNode, le noeud d'arrivee
      */
     public Node getDestinationNode(){
+
         return this.destinationNode;
     }
     /**
      * une methode setSourceNode()
      * elle met a jour le noeud source,
      */
+
     public void setSourceNode(Node source){
+
         this.sourceNode = source;
     }
+
     /**
      * une methode setdestinationNode()
      * elle met a jour le noeud d'arrivee,
@@ -49,6 +54,7 @@ public class Edge {
 
     @Override
     public String toString(){
-        return "Edge to : " + this.destinationNode;
+
+        return "" + this.destinationNode;
     }
 }
