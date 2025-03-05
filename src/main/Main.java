@@ -2,11 +2,15 @@ package main;
 
 import model.*;
 import parser.TxtParser;
-
+import vizualisation.Fruchterman;
 
 import java.io.IOException;
 import java.util.Map;
 
+
+/**
+ * Main est point d'entrée du logiciel, elle permet de le lancer.
+ */
 public class Main {
     public static void main(String [] args) throws IOException {
 
@@ -14,6 +18,7 @@ public class Main {
         //String path2 = "books/df-34-le-voleur-d-ames.txt";
         TxtParser parsingLdveh = new TxtParser(path1);
         Graph ourGraph = parsingLdveh.parsing();
+        
 
 
         for(Map.Entry<Integer, Node> eachPairKV : ourGraph.getAllNode().entrySet()){
@@ -25,6 +30,20 @@ public class Main {
             System.out.println("**************************************************************************");
 
         }
+
+        try {
+            Fruchterman applyFruchterman = new Fruchterman(800, 600, ourGraph, 500, 57); 
+            applyFruchterman.applicationFruchterman();
+        } catch (Exception e) {
+            System.out.println("une exception s'est levée : " +e.getMessage()); 
+        }
+        
+
+        
+
+
+
+        
 
 
 

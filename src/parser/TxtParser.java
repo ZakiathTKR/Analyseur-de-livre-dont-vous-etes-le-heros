@@ -1,27 +1,26 @@
 package parser;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.io.*;
+import java.util.*;
+import java.util.regex.*;
 
 import model.*;
 
-public class TxtParser {
+/**
+ * la classe TxtParser, est une classe permettant d'implémenter la logique d'un parseur d'un fichier de type Texte. 
+ */
 
+public class TxtParser {
     private String filePath;
+
+    /**
+     * public TxtParseur est le constructeur de la classe TxtParseur
+     * @param filePath une variable de type chaine de caractère (String) qui represente le chemin du fichier à parser. De préference, privilégier les chemins relatifs aux chemins absolus
+     */
 
     public TxtParser(String filePath){
         this.filePath = filePath; 
     }
-
-
-
-    private class Paragraph{
         /**
          * Paragraph est une classe intermediaire permettant de stocker temporairement,
          * l'id et le contenu d'un paragraphe avant de les transformer en un Node. 
@@ -32,6 +31,8 @@ public class TxtParser {
          * @requires content != null
          * @ensures this.id = id && this.content.equals(content) == true
          */
+
+    private class Paragraph{
         int id; 
         String content; 
 
@@ -87,12 +88,13 @@ public class TxtParser {
          return listOfParagraphs;
     }
 
-
-    private void findEdge(Node nodeBook, Map<Integer, Node> mapNode, Graph graphBook){
         /**
          * findEdge est la methode qui permet de detecter les arêtes du livre et les ajoutes au graphe.
          * @ensures, toutes les arêtes seront créées.
          */
+
+    private void findEdge(Node nodeBook, Map<Integer, Node> mapNode, Graph graphBook){
+
         Pattern patternRdvAu = Pattern.compile(regexpRdvAu, Pattern.CASE_INSENSITIVE);
         Matcher matcherRdvAu = patternRdvAu.matcher(nodeBook.getText());
 
@@ -108,10 +110,10 @@ public class TxtParser {
             // on créé une nouvelle arête et l'ajoute au graphe
             Edge newEdge = new Edge(nodeBook, targetNode);
             nodeBook.addEdge(newEdge);
+
         }
     }
 
-    public Graph parsing (){
         /**
          * parsing est la méthode chargé de parser complètement le LDVEH.
          * 
@@ -119,6 +121,9 @@ public class TxtParser {
          * @ensures thegraph contiendra, tous les noeuds et les arêtes.
          * @return theGraph.
          */
+
+    public Graph parsing (){
+
         Graph theGraph = new Graph();
         Map<Integer, Node> nodeMap = new HashMap<>();
 
