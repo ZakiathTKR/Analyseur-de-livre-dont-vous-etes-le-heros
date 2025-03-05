@@ -37,7 +37,7 @@
 
   <!-- Génération de la documentation Javadoc -->
   <target name="javadoc" description="Génération de la java doc">
-    <javadoc sourcepath="${analyseur-de-ldveh.src.dir}" destdir="doc">
+    <javadoc sourcepath="${analyseur-de-ldveh.src.dir}" destdir="doc" classpathref = "analyseur-de-ldveh.classpath">
       <fileset dir="${analyseur-de-ldveh.src.dir}" defaultexcludes="yes">
         <include name="**/*.java"/>
       </fileset>
