@@ -5,6 +5,7 @@
   <property name="analyseur-de-ldveh.src.dir" value="src"/>
   <property name="analyseur-de-ldveh.build.dir" value="build"/>
   <property name="analyseur-de-ldveh.lib.dir" value="lib"/>
+  <property name="analyseur-de-ldveh.tests.dir" value="tests"/>
 
   <!-- Définition du classpath pour inclure les bibliothèques .jar -->
 <path id="analyseur-de-ldveh.classpath">
