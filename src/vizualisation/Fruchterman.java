@@ -1,6 +1,5 @@
 package vizualisation;
 
-
 import java.util.*;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 
@@ -8,18 +7,20 @@ import graphes.Graph;
 import model.Edge;
 import model.Node;
 
-
 /**
- * Fruchterman permet d'appliquer l'algorithme de fruchterman-reinngold à l'ensemble des noeuds et arêtes.
- * @param width largeur de la fenêtre.
- * @param lenght hauteur de la fenêtre.
- * @param ourGraph le graphe sur lequel appliqué l'algorithme de force.
- * @param iterations le nombre d'iterations de l'algorithme.
+ * La classe Fruchterman permet d'implémenter l'algorithme de force de Fruchterman-Reingold consistant en la visualisation d'un graphe.
+ * 
+ * @param width       Largeur de la fenêtre (cadre de la visualisation).
+ * @param lenght      Hauteur de la fenêtre (cadre de la visualisation).
+ * @param ourGraph    Le Graphe sur lequel, l'algorithme est appliqué.
+ * @param iterations  le nombre d'itérations de l'algorithme.
  * @param temperature la température permettant de stabiliser les noeuds.
  * 
  * @requires width > 0 && length > 0
+ * 
+ * @author bright Gle , ilyass Boukho and Zakiath Toukourou
  */
-public class Fruchterman{
+public class Fruchterman {
     private double width;
     private double length;
     private Set<Node> nodeSet;
@@ -35,21 +36,22 @@ public class Fruchterman{
         this.nodeSet = new HashSet<>();
         this.edgeSet = new HashSet<>();
         this.iterations = iterations;
-        this.temperature = temperature; 
+        this.temperature = temperature;
         this.pos = new HashMap<>();
         this.disp = new HashMap<>();
 
-       if (ourGraph.getAllNode() != null) {
-           this.nodeSet.addAll(ourGraph.getAllNode().values());
-       }
-        
-        for (Node eachNode : nodeSet) {
-            if(eachNode.getEdges()!= null){
-                this.edgeSet.addAll(eachNode.getEdges());
-            } 
+        if (ourGraph.getAllNode() != null) {
+            this.nodeSet.addAll(ourGraph.getAllNode().values());
         }
-    }
 
+        for (Node eachNode : nodeSet) {
+            if (eachNode.getEdges() != null) {
+                this.edgeSet.addAll(eachNode.getEdges());
+            }
+        }
+
+        initialisationPosition();
+    }
 
     public double getWidth() {
         return this.width;
@@ -59,22 +61,22 @@ public class Fruchterman{
         return this.length;
     }
 
-    public int getIterations(){
+    public int getIterations() {
         return this.iterations;
     }
 
-    public double getTemperature(){
+    public double getTemperature() {
         return this.temperature;
     }
 
-    public Map<Node, Vector2D> getPos(){
+    public Map<Node, Vector2D> getPos() {
         return this.pos;
     }
 
     public Set<Edge> getEdgeSet() {
         return edgeSet;
     }
-    
+
     public void setWidth(double width) {
         this.width = width;
     }
@@ -83,28 +85,20 @@ public class Fruchterman{
         this.length = length;
     }
 
-    public void setIterations(int iterations){
+    public void setIterations(int iterations) {
         this.iterations = iterations;
     }
 
-    public void setTemperature(double temperature){
-       this.temperature = temperature; 
+    public void setTemperature(double temperature) {
+        this.temperature = temperature;
     }
 
-
-
-    /**
-     * @param optimalDistance la distance optimale entre les noeuds.
-     */
 
     double area = this.width * this.length;
     double optimalDistance = Math.sqrt(area / Math.abs(this.nodeSet.size()));
 
-    /**
-     * initialisationPosition permet de donner des positions aléatoires aux noeuds au debut
-     * de l'algorithme
-     */
-    public void initialisationPosition() {
+
+    private void initialisationPosition() {
         Random rd = new Random();
         for (Node node : nodeSet) {
             double x = rd.nextDouble() * width;
@@ -113,68 +107,79 @@ public class Fruchterman{
         }
     }
 
-    public Vector2D multiplyPointByAera(Vector2D point, double aera) {
-        Vector2D result = point.scalarMultiply(aera); 
-        return result; 
-    }
 
-
-    public Vector2D frAppyWithDelta(Vector2D delt, Double area, Double normD, Set<Node> ensNode) {
-        Vector2D deltaApplyArea = multiplyPointByAera(delt, area);
-        double sizeNodeWithNorm = ensNode.size() * normD;
-        Vector2D result = deltaApplyArea.scalarMultiply(1 / sizeNodeWithNorm); 
-
-        return result; 
+    /**
+     * la méthode attractiveForce() calcule la force attractive entre deux noeuds.
+     * 
+     * @requires distance >0
+     * @ensures resultat > 0
+     * @param distance de type double, est la distance entre deux noeuds. 
+     * @return la force attractive entre deux noeuds.
+     */
+    public double attractiveForce(double distance) {
+        return Math.pow(distance, 2) / optimalDistance;
     }
 
     /**
-     * attractivefrApply 
-     * @param distBetw2Node
-     * @return
+     * repulsiveForce calcule la force répulsive entre deux noeuds.
+     * 
+     * @requires distance > 0
+     * @ensures resultat > 0
+     * @param distance de type double, est la distance entre deux noeuds. 
+     * @return la force repulsive entre deux noeuds.
      */
-    public double attractivefrApply(double distBetw2Node) {
-        return Math.pow(distBetw2Node, 2) / optimalDistance;
+
+    public double repulsiveForce(double distance) {
+        return Math.pow(optimalDistance, 2) / distance;
     }
 
     /**
-     * repulsivefrApply
-     * @param distBetw2Nodes
-     * @return
+     * divNorm effectue la division d'un vecteur par sa norme.
+     * @param vector un point ou un vecteur avec des coordonnés x et y 
+     * @param normVector la norme de Vector
+     * @return le produit scalaire entre le vecteur et l'inverse de sa norme.
      */
-    public double repulsivefrApply(double distBetw2Nodes) {
-        return Math.pow(optimalDistance, 2) / distBetw2Nodes;
+
+    public Vector2D divNorm(Vector2D vector, double normVector) {
+        return vector.scalarMultiply(1 / normVector);
     }
-    
 
     public void applicationFruchterman() {
 
-        // calculate repulsive forces.
-
+        
         for (int i = 1; i <= iterations; i++) {
-            for (Node v : nodeSet) { 
+            for (Node v : nodeSet) {
                 disp.put(v, new Vector2D(0, 0));
-                for (Node u : nodeSet) { 
+                for (Node u : nodeSet) {
                     if (u.equals(v) == false) {
 
                         Vector2D posV = pos.get(v);
                         Vector2D posU = pos.get(u);
                         Vector2D delta = posV.subtract(posU);
 
-                        double normDelta = delta.getNorm(); 
+                        double normDelta = delta.getNorm();
+                        Vector2D deltaDivNormDelta = divNorm(delta, normDelta);
 
-                        disp.put(v, disp.get(v).add(frAppyWithDelta(delta, area, normDelta, nodeSet)));          
+                        disp.put(v, disp.get(v).add(deltaDivNormDelta.scalarMultiply(repulsiveForce(normDelta))));
 
                     }
                 }
             }
 
-            // calculate attractive forces
+
+            for (Edge e : edgeSet) {
+                Node v = e.getSourceNode();
+                Node u = e.getDestinationNode();
+
+                Vector2D delta = pos.get(v).subtract(pos.get(u));
+                double normDelta = delta.getNorm();
+                Vector2D deltaDivNormDelta = divNorm(delta, normDelta);
+
+                disp.put(v, disp.get(v).subtract(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta))));
+                disp.put(u, disp.get(u).add(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta))));
+            }
 
         }
     }
 
 }
-
-
-   
-

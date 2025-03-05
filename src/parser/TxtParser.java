@@ -12,14 +12,7 @@ import java.util.regex.Pattern;
 import graphes.Graph;
 import model.Node;
 import model.Edge;
-/**
- * La classe TxTParser permet de construire un graphe
- * à partir du parsing d'un livre sous format txt.
- * @param filePath, de type chaine de caractères. chemin du fichier à parser.
- * @requires filePath != null && filePath.isEmpty == false
- * @ensures this.filePath = filePath
- * @author Donne Bright Komi Gle
- */
+
 public class TxtParser {
 
     private String filePath;
@@ -56,14 +49,6 @@ public class TxtParser {
 
 
     private List<Paragraph> findParagraph (){
-        /**
-         * findParagraph est une méthode qui rassemble les lignes en paragraphe.
-         * Description : un paragraphe est un ensemble de texte commencant par un numero sur une ligne
-         * et se terminant juste avant un autre numero seul sur une ligne.
-         * 
-         * @requires filePath != null && filePath.isEmpty == false
-         * @ensures listOfParagraph == la liste de tous les paragraphes.
-         */
 
         List<Paragraph> listOfParagraphs = new ArrayList<>();
         try {
@@ -95,6 +80,8 @@ public class TxtParser {
                 String text = sb.toString().trim();
                 listOfParagraphs.add(new Paragraph(numberMatch, text));
             }
+
+            buffer.close();
             
         } catch (Exception e) {
             System.out.println("Erreur : " +e.getMessage());
@@ -131,16 +118,16 @@ public class TxtParser {
          * parsing est la méthode chargé de parser complètement le LDVEH.
          * 
          * @requires filepath, soit valide.
-         * @ensures le graph contiendra, tous les noeuds et les aretes.
+         * @ensures thegraph contiendra, tous les noeuds et les arêtes.
          * @return theGraph.
          */
         Graph theGraph = new Graph();
         Map<Integer, Node> nodeMap = new HashMap<>();
 
-        // on lit les paragraphes
+        // lecture des paragraphes
         List<Paragraph> paragraphs = findParagraph();
 
-        // on crée les noeuds à partir du pargraphe lu et on les ajoute au graph.
+        // on crée les noeuds à partir du pargraphe lu et on les ajoute au graphe.
         for (Paragraph pgr : paragraphs) {
             Node node1 = new Node(pgr.id , pgr.content);
             nodeMap.put(node1.getId(), node1);
