@@ -1,7 +1,6 @@
 package main;
 
-import graphes.Graph;
-import model.Node;
+import model.*;
 import parser.TxtParser;
 
 

@@ -1,11 +1,9 @@
 package vizualisation;
 
-import java.util.*;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+import java.util.*;
 
-import graphes.Graph;
-import model.Edge;
-import model.Node;
+import model.*;
 
 /**
  * La classe Fruchterman permet d'implémenter l'algorithme de force de Fruchterman-Reingold consistant en la visualisation d'un graphe.

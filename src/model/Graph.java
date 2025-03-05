@@ -1,17 +1,11 @@
 package model;
+import java.util.*;
 
-import model.Node;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class Graph {
     /**
-     * Un Graph, represente l'ensemble des noeuds du livre
-     * son role est de stocker tous les noeuds du livre
-     * on aura besoin d'une collection de map, pour stocker chaque noeud, representé par son id et son contenu
-     * la hashmap contiendra, un integer, qui nous permettra d'acceder directement a un noeud specifique
-     * @param allnodes, represente tous les noeuds de la collection
+     * la classe Graphe, représente l'ensemble des noeuds et des aretes  du livre
+     * @param allnodes, represente tous les noeuds du graphe
      */
 
     private Map<Integer, Node> allNodes;
@@ -37,10 +31,13 @@ public class Graph {
 
     public Map<Integer, Node> getAllNode(){
         /**
-         * getAllNode nous permets d'obtenir tous les noeuds de la collection
+         * getAllNode nous permets d'obtenir tous les noeuds
+         *@ensures  
+         *@return renvoie l'ensemble des noeuds
          */
         return allNodes;
     }
+    
 
     public Node getNode(int idOfNode){
         /**
