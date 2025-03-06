@@ -3,7 +3,7 @@ package vizualisation;
 import java.awt.*;
 import java.util.Map;
 import java.util.Set;
-import java.util.Vector;
+
 
 import javax.swing.JPanel;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
@@ -21,6 +21,7 @@ public class GraphPanel extends JPanel {
 
     @Override
     public void  paintComponent(Graphics g){
+        
         g.setColor(Color.BLACK);
         for(Edge edge : edges){
             Node nodeSource = edge.getSourceNode();
@@ -31,11 +32,14 @@ public class GraphPanel extends JPanel {
                 g.drawLine((int)posSource.getX(),(int)posSource.getY(),(int)posDestination.getX(), (int)posDestination.getY());
             }
         }                             
-        g.setColor(Color.BLUE);
+        
         for(Map.Entry<Node,Vector2D> entry : positions.entrySet()){
             Vector2D nodePos = entry.getValue();
-            g.fillOval((int)nodePos.getX() , (int) nodePos.getY() , 10, 10);
-            System.out.println(nodePos.getX()+  " *** " +  nodePos.getY());
+            g.setColor(Color.RED);
+            g.fillOval((int)nodePos.getX() -6 , (int) nodePos.getY()-6 , 20, 20);
+            g.setColor(Color.WHITE);
+            g.drawString(String.valueOf(entry.getKey().getId()) , (int)nodePos.getX()-6, (int) nodePos.getY()+6);
+            
         }
     }
 }

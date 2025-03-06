@@ -81,7 +81,7 @@ public class Fruchterman {
             double x = rd.nextDouble() * width ;
             double y = rd.nextDouble() * length;
             pos.put(node, new Vector2D(x, y));
-            System.out.println(  node+"*****"+pos.put(node, new Vector2D(x, y)));
+            System.out.println("init noeud : (" +node+ ") à la position ("+pos.get(node)+")");
         }
     }
 
@@ -188,11 +188,10 @@ public class Fruchterman {
     public void applicationFruchterman() {
 
         for (int i = 1; i <= iterations; i++) {
-            System.out.println("*************************************");
+            System.out.println("***********applicationFruchterman numero "+i+"***********");
+            System.out.println("***Force de repulsion***");
             for (Node v : nodeSet) {
                 disp.put(v, new Vector2D(0, 0));
-                //System.out.println("*************************************");
-                //System.out.println(disp.put(v, new Vector2D(0, 0)));
                 for (Node u : nodeSet) {
                     if (u.equals(v) == false) {
 
@@ -202,25 +201,65 @@ public class Fruchterman {
 
                         double normDelta = delta.getNorm();
                         Vector2D deltaDivNormDelta = divNorm(delta, normDelta);
-                        System.out.println("norm" + normDelta);
-                        System.out.println("deelta div "+deltaDivNormDelta);
+
+
+                        System.out.println("***Valeur de Delta entre le noeud "+v+"("+posV+") et le noeud "+u+"("+posU+") = "+delta+"***"); 
+                        System.out.println("Valeur de normDelta : " + normDelta);
+                        System.out.println("Valeur de deltaDivNormDelta :  "+deltaDivNormDelta);
+
+
 
                         disp.put(v, disp.get(v).add(deltaDivNormDelta.scalarMultiply(repulsiveForce(normDelta))));
+
+                        System.out.println("******deplacement du noeud "+v+ " : "+disp.get(v).add(deltaDivNormDelta.scalarMultiply(repulsiveForce(normDelta)))+"********");
 
                     }
                 }
             }
 
             for (Edge e : edgeSet) {
+                System.out.println("***Force d'attraction***");
                 Node v = e.getSourceNode();
                 Node u = e.getDestinationNode();
 
                 Vector2D delta = pos.get(v).subtract(pos.get(u));
                 double normDelta = delta.getNorm();
+
                 Vector2D deltaDivNormDelta = divNorm(delta, normDelta);
 
-                disp.put(v, disp.get(v).subtract(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta))));
-                disp.put(u, disp.get(u).add(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta))));
+                if (normDelta == 0 || Double.isNaN(normDelta)) {
+                    
+                    deltaDivNormDelta = new Vector2D(15, 15);
+                } else {
+                    deltaDivNormDelta = divNorm(delta, normDelta);
+                }
+
+                if (Double.isNaN(deltaDivNormDelta.getX()) || Double.isNaN(deltaDivNormDelta.getY())) {
+                    System.err.println(" NaN détecté");
+                    System.out.println("Delta "+delta+ "norm "+normDelta);
+                    System.exit(-1);  
+                }
+
+
+                System.out.println("*************************************");
+
+                System.out.println("***Valeur de Delta entre le noeud "+v+"("+pos.get(v)+") et le noeud "+u+"("+pos.get(u)+") = "+delta+"***"); 
+                System.out.println("Valeur de normDelta : " + normDelta);
+                System.out.println("Valeur de deltaDivNormDelta :  "+deltaDivNormDelta);
+
+                System.out.println("******************************************");
+
+                Vector2D updateDispV = disp.get(v).subtract(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
+                disp.put(v, updateDispV);
+                System.out.println("***NOUVEAU DEPLACEMENT DE  "+v+": ("+updateDispV+")****");
+
+
+                Vector2D updateDispU = disp.get(u).add(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
+                disp.put(u, updateDispU);
+
+                System.out.println("***NOUVEAU DEPLACEMENT DE  "+u+": ("+updateDispU+")****");
+
+                System.out.println("******");
             }
 
             for (Node v : nodeSet) {
@@ -229,20 +268,27 @@ public class Fruchterman {
                 double normVdisp = dispV.getNorm();
                 Vector2D divNormDisp = divNorm(dispV, normVdisp);
 
-                System.out.println("norm  V" + normVdisp);
-                        System.out.println("dIV NORM DISP  "+divNormDisp);
+                double minimum = Math.min(normVdisp, temperature); 
 
-                pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(Math.min(normVdisp, temperature) / normVdisp)));
+                pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(minimum)));
 
-                double newX = Math.min(width / 2, Math.max(-width / 2, pos.get(v).getX()));
+                System.out.println("**********************************");
 
-                System.out.println("callcul new X"+ newX);
+                System.out.println("**** nouvelle position de "+v+" est : ("+pos.get(v).add(divNormDisp.scalarMultiply(minimum))+")****");
 
-                double newY = Math.min(length / 2, Math.max(-length / 2, pos.get(v).getY()));
-                System.out.println("callcul new X"+ newY);
+                System.out.println("***************");
+
+
+
+                double newX = Math.min(width, Math.max(15, pos.get(v).getX()));  
+                double newY = Math.min(length, Math.max(15, pos.get(v).getY()));  
+
+
+                System.out.println("*****Coordonnes de v avant mise : ("+newX+";"+newY+")*****");
                 pos.put(v, new Vector2D(newX, newY));
+                System.out.println("****Coordonnes de v apres mise : ("+newX+";"+newY+")*****");
 
-                System.out.println( "**********"+ pos.get(v));
+                System.out.println("*******************************");
 
             }
             temperature *= 0.65;

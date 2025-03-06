@@ -16,6 +16,7 @@ public class Main {
 
         String path1 = "books/df-06-le-labyrinthe-de-la-mort.txt";
         //String path2 = "books/df-34-le-voleur-d-ames.txt";
+        //String path3 = "books/fichiertest.txt";
         TxtParser parsingLdveh = new TxtParser(path1);
         Graph ourGraph = parsingLdveh.parsing();
         
@@ -32,7 +33,7 @@ public class Main {
         }
 
         try {
-            Fruchterman applyFruchterman = new Fruchterman(800, 600, ourGraph, 1, 0.1); 
+            Fruchterman applyFruchterman = new Fruchterman(1100, 650, ourGraph, 1, 0.1); 
             applyFruchterman.applicationFruchterman();
             new Windows(applyFruchterman);
         } catch (Exception e) {
