@@ -2,7 +2,7 @@ package main;
 
 import model.*;
 import parser.TxtParser;
-import vizualisation.Fruchterman;
+import vizualisation.*;
 
 import java.io.IOException;
 import java.util.Map;
@@ -32,8 +32,9 @@ public class Main {
         }
 
         try {
-            Fruchterman applyFruchterman = new Fruchterman(800, 600, ourGraph, 500, 57); 
+            Fruchterman applyFruchterman = new Fruchterman(800, 600, ourGraph, 1, 0.1); 
             applyFruchterman.applicationFruchterman();
+            new Windows(applyFruchterman);
         } catch (Exception e) {
             System.out.println("une exception s'est levée : " +e.getMessage()); 
         }

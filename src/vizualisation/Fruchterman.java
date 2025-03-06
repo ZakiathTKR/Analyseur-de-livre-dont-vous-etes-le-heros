@@ -21,6 +21,8 @@ public class Fruchterman {
     private Set<Edge> edgeSet;
     private int iterations;
     private double temperature;
+    private double optimalDistance;
+    private double area;
     private Map<Node, Vector2D> pos;
     private Map<Node, Vector2D> disp;
 
@@ -44,6 +46,7 @@ public class Fruchterman {
         this.edgeSet = new HashSet<>(); // edgeSet est un ensemble contenant toutes les arêtes.
         this.iterations = iterations;
         this.temperature = temperature;
+        this.area  = this.width * this.length;
         this.pos = new HashMap<>(); // pos est un tableau associatif qui à chaque noeud correspond sa position x (sur l'abscisse ) et sa position y (sur l'ordonnée).
 
         this.disp = new HashMap<>(); // disp est egalement un tableau qui à chaque noeud correspond un vecteur de déplacement.
@@ -61,11 +64,11 @@ public class Fruchterman {
                 edgeSet.addAll(eachNode.getEdges());
             }
         }
-
+        this.optimalDistance = Math.sqrt(area / Math.abs(this.nodeSet.size()));
         initialisationPosition();
     }
 
-    private double area = this.width * this.length;
+    
 
     /**
      * initialisationPosition() est une méthode qui permet de positionner aléatoirement les noeuds dans l'espace en empechant les noeuds de depasser les bords de la fenêtre graphique.
@@ -75,9 +78,10 @@ public class Fruchterman {
         System.out.println("***initialisation aléatoire des noeuds.***");
         Random rd = new Random();
         for (Node node : nodeSet) {
-            double x = rd.nextDouble() * (width - 30) + 15;
-            double y = rd.nextDouble() * (length - 30) + 15;
+            double x = rd.nextDouble() * width ;
+            double y = rd.nextDouble() * length;
             pos.put(node, new Vector2D(x, y));
+            System.out.println(  node+"*****"+pos.put(node, new Vector2D(x, y)));
         }
     }
 
@@ -151,7 +155,6 @@ public class Fruchterman {
      * @return la force attractive entre deux noeuds.
      */
     private double attractiveForce(double distance) {
-        double optimalDistance = Math.sqrt(area / Math.abs(this.nodeSet.size()));
         return Math.pow(distance, 2) / optimalDistance;
     }
 
@@ -164,7 +167,6 @@ public class Fruchterman {
      */
 
     private double repulsiveForce(double distance) {
-        double optimalDistance = Math.sqrt(area / Math.abs(this.nodeSet.size()));
         return Math.pow(optimalDistance, 2) / distance;
     }
 
@@ -186,8 +188,11 @@ public class Fruchterman {
     public void applicationFruchterman() {
 
         for (int i = 1; i <= iterations; i++) {
+            System.out.println("*************************************");
             for (Node v : nodeSet) {
                 disp.put(v, new Vector2D(0, 0));
+                //System.out.println("*************************************");
+                //System.out.println(disp.put(v, new Vector2D(0, 0)));
                 for (Node u : nodeSet) {
                     if (u.equals(v) == false) {
 
@@ -197,6 +202,8 @@ public class Fruchterman {
 
                         double normDelta = delta.getNorm();
                         Vector2D deltaDivNormDelta = divNorm(delta, normDelta);
+                        System.out.println("norm" + normDelta);
+                        System.out.println("deelta div "+deltaDivNormDelta);
 
                         disp.put(v, disp.get(v).add(deltaDivNormDelta.scalarMultiply(repulsiveForce(normDelta))));
 
@@ -221,14 +228,24 @@ public class Fruchterman {
                 Vector2D dispV = disp.get(v);
                 double normVdisp = dispV.getNorm();
                 Vector2D divNormDisp = divNorm(dispV, normVdisp);
+
+                System.out.println("norm  V" + normVdisp);
+                        System.out.println("dIV NORM DISP  "+divNormDisp);
+
                 pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(Math.min(normVdisp, temperature) / normVdisp)));
 
                 double newX = Math.min(width / 2, Math.max(-width / 2, pos.get(v).getX()));
+
+                System.out.println("callcul new X"+ newX);
+
                 double newY = Math.min(length / 2, Math.max(-length / 2, pos.get(v).getY()));
+                System.out.println("callcul new X"+ newY);
                 pos.put(v, new Vector2D(newX, newY));
 
+                System.out.println( "**********"+ pos.get(v));
+
             }
-            temperature *= 0.80;
+            temperature *= 0.65;
         }
         System.out.println("****Fin de l'application de l'algorithme****");
     }
