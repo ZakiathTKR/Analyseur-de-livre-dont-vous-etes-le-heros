@@ -28,12 +28,10 @@ public class Main {
             System.out.println("Description : "+eachPairKV.getValue().getText());
             System.out.println("****************");
             System.out.println("Edges : "+eachPairKV.getValue().getEdges());
-            System.out.println("**************************************************************************");
-
         }
 
         try {
-            Fruchterman applyFruchterman = new Fruchterman(1100, 650, ourGraph, 1, 0.1); 
+            Fruchterman applyFruchterman = new Fruchterman(1000, 650, ourGraph, 200, 0.1); 
             applyFruchterman.applicationFruchterman();
             new Windows(applyFruchterman);
         } catch (Exception e) {

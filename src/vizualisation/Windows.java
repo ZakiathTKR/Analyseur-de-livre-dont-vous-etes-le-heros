@@ -1,7 +1,5 @@
 package vizualisation;
 
-import java.awt.*;
-
 import javax.swing.*;
 
 public class Windows extends JFrame {
@@ -16,7 +14,6 @@ public class Windows extends JFrame {
         this.panel = new GraphPanel(frucht.getPos(), frucht.getEdgeSet());
         this.add(panel);
         this.getContentPane().add(panel);
-        this.setBackground(Color.BLUE);
 
         this.setVisible(true);
     }

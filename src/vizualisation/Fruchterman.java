@@ -75,13 +75,13 @@ public class Fruchterman {
      * 
      */
     private void initialisationPosition() {
-        System.out.println("***initialisation aléatoire des noeuds.***");
+        // initialisation des noeuds.
         Random rd = new Random();
         for (Node node : nodeSet) {
             double x = rd.nextDouble() * width ;
             double y = rd.nextDouble() * length;
             pos.put(node, new Vector2D(x, y));
-            System.out.println("init noeud : (" +node+ ") à la position ("+pos.get(node)+")");
+            //System.out.println("init noeud : (" +node+ ") à la position ("+pos.get(node)+")");
         }
     }
 
@@ -188,8 +188,8 @@ public class Fruchterman {
     public void applicationFruchterman() {
 
         for (int i = 1; i <= iterations; i++) {
-            System.out.println("***********applicationFruchterman numero "+i+"***********");
-            System.out.println("***Force de repulsion***");
+            
+            // Force de répulsions
             for (Node v : nodeSet) {
                 disp.put(v, new Vector2D(0, 0));
                 for (Node u : nodeSet) {
@@ -203,22 +203,20 @@ public class Fruchterman {
                         Vector2D deltaDivNormDelta = divNorm(delta, normDelta);
 
 
-                        System.out.println("***Valeur de Delta entre le noeud "+v+"("+posV+") et le noeud "+u+"("+posU+") = "+delta+"***"); 
-                        System.out.println("Valeur de normDelta : " + normDelta);
-                        System.out.println("Valeur de deltaDivNormDelta :  "+deltaDivNormDelta);
-
-
+                       // System.out.println("***Valeur de Delta entre le noeud "+v+"("+posV+") et le noeud "+u+"("+posU+") = "+delta+"***"); 
+                        //System.out.println("Valeur de normDelta : " + normDelta);
+                        //System.out.println("Valeur de deltaDivNormDelta :  "+deltaDivNormDelta);
 
                         disp.put(v, disp.get(v).add(deltaDivNormDelta.scalarMultiply(repulsiveForce(normDelta))));
 
-                        System.out.println("******deplacement du noeud "+v+ " : "+disp.get(v).add(deltaDivNormDelta.scalarMultiply(repulsiveForce(normDelta)))+"********");
+                        //System.out.println("******deplacement du noeud "+v+ " : "+disp.get(v).add(deltaDivNormDelta.scalarMultiply(repulsiveForce(normDelta)))+"********");
 
                     }
                 }
             }
 
             for (Edge e : edgeSet) {
-                System.out.println("***Force d'attraction***");
+                // Force d'attraction
                 Node v = e.getSourceNode();
                 Node u = e.getDestinationNode();
 
@@ -236,30 +234,27 @@ public class Fruchterman {
 
                 if (Double.isNaN(deltaDivNormDelta.getX()) || Double.isNaN(deltaDivNormDelta.getY())) {
                     System.err.println(" NaN détecté");
-                    System.out.println("Delta "+delta+ "norm "+normDelta);
+                    //System.out.println("Delta "+delta+ "norm "+normDelta);
                     System.exit(-1);  
                 }
 
+                //System.out.println("***Valeur de Delta entre le noeud "+v+"("+pos.get(v)+") et le noeud "+u+"("+pos.get(u)+") = "+delta+"***"); 
+                //System.out.println("Valeur de normDelta : " + normDelta);
+                //System.out.println("Valeur de deltaDivNormDelta :  "+deltaDivNormDelta);
 
-                System.out.println("*************************************");
-
-                System.out.println("***Valeur de Delta entre le noeud "+v+"("+pos.get(v)+") et le noeud "+u+"("+pos.get(u)+") = "+delta+"***"); 
-                System.out.println("Valeur de normDelta : " + normDelta);
-                System.out.println("Valeur de deltaDivNormDelta :  "+deltaDivNormDelta);
-
-                System.out.println("******************************************");
+                //System.out.println("******************************************");
 
                 Vector2D updateDispV = disp.get(v).subtract(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
                 disp.put(v, updateDispV);
-                System.out.println("***NOUVEAU DEPLACEMENT DE  "+v+": ("+updateDispV+")****");
+                //System.out.println("***NOUVEAU DEPLACEMENT DE  "+v+": ("+updateDispV+")****");
 
 
                 Vector2D updateDispU = disp.get(u).add(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
                 disp.put(u, updateDispU);
 
-                System.out.println("***NOUVEAU DEPLACEMENT DE  "+u+": ("+updateDispU+")****");
+                //System.out.println("***NOUVEAU DEPLACEMENT DE  "+u+": ("+updateDispU+")****");
 
-                System.out.println("******");
+                //System.out.println("******");
             }
 
             for (Node v : nodeSet) {
@@ -272,11 +267,11 @@ public class Fruchterman {
 
                 pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(minimum)));
 
-                System.out.println("**********************************");
+                //System.out.println("**********************************");
 
-                System.out.println("**** nouvelle position de "+v+" est : ("+pos.get(v).add(divNormDisp.scalarMultiply(minimum))+")****");
+                //System.out.println("**** nouvelle position de "+v+" est : ("+pos.get(v).add(divNormDisp.scalarMultiply(minimum))+")****");
 
-                System.out.println("***************");
+                //System.out.println("***************");
 
 
 
@@ -284,16 +279,15 @@ public class Fruchterman {
                 double newY = Math.min(length, Math.max(15, pos.get(v).getY()));  
 
 
-                System.out.println("*****Coordonnes de v avant mise : ("+newX+";"+newY+")*****");
+                //System.out.println("*****Coordonnes de v avant mise : ("+newX+";"+newY+")*****");
                 pos.put(v, new Vector2D(newX, newY));
-                System.out.println("****Coordonnes de v apres mise : ("+newX+";"+newY+")*****");
+                //System.out.println("****Coordonnes de v apres mise : ("+newX+";"+newY+")*****");
 
-                System.out.println("*******************************");
+                //System.out.println("*******************************");
 
             }
-            temperature *= 0.65;
+            temperature *= 0.93;
         }
-        System.out.println("****Fin de l'application de l'algorithme****");
     }
 
 }

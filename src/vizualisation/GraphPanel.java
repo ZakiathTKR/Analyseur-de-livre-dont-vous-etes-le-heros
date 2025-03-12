@@ -4,7 +4,6 @@ import java.awt.*;
 import java.util.Map;
 import java.util.Set;
 
-
 import javax.swing.JPanel;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import model.*;
@@ -22,7 +21,8 @@ public class GraphPanel extends JPanel {
     @Override
     public void  paintComponent(Graphics g){
         
-        g.setColor(Color.BLACK);
+        // dessin des arêtes
+        g.setColor(Color.GRAY);
         for(Edge edge : edges){
             Node nodeSource = edge.getSourceNode();
             Node nodeDestination = edge.getDestinationNode();
@@ -33,12 +33,14 @@ public class GraphPanel extends JPanel {
             }
         }                             
         
+        // dessin des noeuds.
         for(Map.Entry<Node,Vector2D> entry : positions.entrySet()){
             Vector2D nodePos = entry.getValue();
-            g.setColor(Color.RED);
-            g.fillOval((int)nodePos.getX() -6 , (int) nodePos.getY()-6 , 20, 20);
+            g.setColor(Color.BLUE);
+            g.fillOval((int)nodePos.getX() -6 , (int) nodePos.getY()-6 , 17, 17);
             g.setColor(Color.WHITE);
-            g.drawString(String.valueOf(entry.getKey().getId()) , (int)nodePos.getX()-6, (int) nodePos.getY()+6);
+            g.setFont(new Font(TOOL_TIP_TEXT_KEY, ALLBITS, 8));
+            g.drawString(String.valueOf(entry.getKey().getId()) , (int)nodePos.getX()-5, (int) nodePos.getY()+5);
             
         }
     }
