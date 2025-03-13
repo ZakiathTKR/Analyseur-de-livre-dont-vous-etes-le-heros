@@ -31,7 +31,7 @@ public class Main {
         }
 
         try {
-            Fruchterman applyFruchterman = new Fruchterman(1000, 650, ourGraph, 200, 0.1); 
+            Fruchterman applyFruchterman = new Fruchterman(1000, 650, ourGraph, 10000, 1); 
             applyFruchterman.applicationFruchterman();
             new Windows(applyFruchterman);
         } catch (Exception e) {

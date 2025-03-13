@@ -76,7 +76,7 @@ public class Fruchterman {
      */
     private void initialisationPosition() {
         // initialisation des noeuds.
-        Random rd = new Random();
+        Random rd = new Random(35);
         for (Node node : nodeSet) {
             double x = rd.nextDouble() * width ;
             double y = rd.nextDouble() * length;
@@ -227,7 +227,8 @@ public class Fruchterman {
 
                 if (normDelta == 0 || Double.isNaN(normDelta)) {
                     
-                    deltaDivNormDelta = new Vector2D(15, 15);
+                    //deltaDivNormDelta = new Vector2D(15, 15);
+                    continue;
                 } else {
                     deltaDivNormDelta = divNorm(delta, normDelta);
                 }
@@ -286,7 +287,7 @@ public class Fruchterman {
                 //System.out.println("*******************************");
 
             }
-            temperature *= 0.93;
+            temperature *= 0.9999;
         }
     }
 
