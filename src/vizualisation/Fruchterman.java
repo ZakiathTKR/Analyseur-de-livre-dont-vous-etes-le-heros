@@ -22,7 +22,7 @@ public class Fruchterman extends AbstractListenableModel{
     private double temperature;
     private double optimalDistance;
     private double area;
-    private double margin; 
+    //private double margin; 
     private Map<Node, Vector2D> pos;
     private Map<Node, Vector2D> disp;
 
@@ -46,7 +46,6 @@ public class Fruchterman extends AbstractListenableModel{
         this.edgeSet = new HashSet<>(); // edgeSet est un ensemble contenant toutes les arêtes.
         this.iterations = iterations;
         this.temperature = temperature;
-        this.margin = 0.05 * Math.min(width, length);
  
         this.area  = this.width * this.length;
         this.pos = new HashMap<>(); // pos est un tableau associatif qui à chaque noeud correspond sa position x (sur l'abscisse ) et sa position y (sur l'ordonnée).
@@ -66,7 +65,7 @@ public class Fruchterman extends AbstractListenableModel{
                 edgeSet.addAll(eachNode.getEdges());
             }
         }
-        this.optimalDistance = Math.sqrt(area / this.nodeSet.size()*10000);
+        this.optimalDistance = Math.sqrt(area / this.nodeSet.size())* 0.4;
         initialisationPosition();
     }
 
@@ -182,7 +181,7 @@ public class Fruchterman extends AbstractListenableModel{
      */
 
     public void applicationFruchterman() {
-        this.optimalDistance = Math.sqrt(area / Math.abs(this.nodeSet.size()));
+        //this.optimalDistance = Math.sqrt(area / Math.abs(this.nodeSet.size()));
 
         for (int i = 1; i <= iterations; i++) {
             
@@ -245,15 +244,12 @@ public class Fruchterman extends AbstractListenableModel{
 
                 
                 
-                
-
-                //double newX = Math.min(width-margin, Math.max(margin, pos.get(v).getX()));  
-                //double newY = Math.min(length-margin, Math.max(margin, pos.get(v).getY()));
-
-                //pos.put(v, new Vector2D(newX, newY));
+                double newX = Math.min(width, Math.max(1, pos.get(v).getX()));  
+                double newY = Math.min(length, Math.max(1, pos.get(v).getY())); 
+                pos.put(v, new Vector2D(newX, newY)); 
 
             }
-            temperature *= 0.99999;
+            temperature *= 0.999999;
             
             fireChangement();
 

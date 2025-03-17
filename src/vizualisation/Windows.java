@@ -1,15 +1,20 @@
 package vizualisation;
 
 import javax.swing.*;
+import java.awt.*;
 
 public class Windows extends JFrame {
     private GraphPanel panel;
 
     public Windows(Fruchterman frucht) {
         
+        Toolkit toolkit = Toolkit.getDefaultToolkit();
+        Dimension screenSize = toolkit.getScreenSize();
+        int screenWidth = screenSize.width;
+        int screenHeight = screenSize.height;
         
         this.setTitle("analyseur de ldveh");
-        this.setSize(1100, 700);
+        this.setSize(screenWidth, screenHeight);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLocationRelativeTo(null);
         this.panel = new GraphPanel(frucht.getPos(), frucht.getEdgeSet());
