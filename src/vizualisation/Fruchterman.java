@@ -21,8 +21,7 @@ public class Fruchterman extends AbstractListenableModel{
     private int iterations;
     private double temperature;
     private double optimalDistance;
-    private double area;
-    //private double margin; 
+    private double area; 
     private Map<Node, Vector2D> pos;
     private Map<Node, Vector2D> disp;
 
@@ -65,7 +64,7 @@ public class Fruchterman extends AbstractListenableModel{
                 edgeSet.addAll(eachNode.getEdges());
             }
         }
-        this.optimalDistance = Math.sqrt(area / this.nodeSet.size())* 0.4;
+        this.optimalDistance = Math.sqrt(area / this.nodeSet.size())* 0.3;
         initialisationPosition();
     }
 

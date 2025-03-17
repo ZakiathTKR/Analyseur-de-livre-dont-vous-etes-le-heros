@@ -10,8 +10,8 @@ public class Windows extends JFrame {
         
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Dimension screenSize = toolkit.getScreenSize();
-        int screenWidth = screenSize.width;
-        int screenHeight = screenSize.height;
+        int screenWidth = screenSize.width-30;
+        int screenHeight = screenSize.height-80;
         
         this.setTitle("analyseur de ldveh");
         this.setSize(screenWidth, screenHeight);

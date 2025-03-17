@@ -16,17 +16,17 @@ import java.awt.*;
 public class Main {
     public static void main(String [] args) throws IOException {
 
-        //String path1 = "books/df-06-le-labyrinthe-de-la-mort.txt";
+        String path1 = "books/df-06-le-labyrinthe-de-la-mort.txt";
         //String path2 = "books/df-34-le-voleur-d-ames.txt";
         //String path3 = "books/fichiertest.txt";
-        String path4 = "books/aventure-ambigue.txt";
+        //String path4 = "books/aventure-ambigue.txt";
 
-        TxtParser parsingLdveh = new TxtParser(path4);
+        TxtParser parsingLdveh = new TxtParser(path1);
         Graph ourGraph = parsingLdveh.parsing();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Dimension screenSize = toolkit.getScreenSize();
-        double screenWidth = screenSize.width;
-        double screenHeight = screenSize.height;
+        double screenWidth = screenSize.width-30;
+        double screenHeight = screenSize.height-80;
         
 
 
@@ -39,7 +39,7 @@ public class Main {
         }
 
         try {
-            Fruchterman applyFruchterman = new Fruchterman(screenWidth, screenHeight, ourGraph, 50000, 0.03); 
+            Fruchterman applyFruchterman = new Fruchterman(screenWidth, screenHeight, ourGraph, 500000000, 0.03); 
             new Windows(applyFruchterman);
             applyFruchterman.applicationFruchterman();
             
