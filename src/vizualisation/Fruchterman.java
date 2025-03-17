@@ -4,17 +4,16 @@ import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import java.util.*;
 
 import model.*;
+import observations.AbstractListenableModel;
+
 
 /**
  * La classe Fruchterman permet d'implémenter l'algorithme de force de
  * Fruchterman-Reingold consistant en la visualisation d'un graphe.
  * 
- * Le Fonctionnement de cette classe necessite l'import des packetages situés
- * dans la bibliothèque apache.commons.math
- * 
  * @author bright Gle , ilyass Boukho and Zakiath Toukourou
  */
-public class Fruchterman {
+public class Fruchterman extends AbstractListenableModel{
     private double width;
     private double length;
     private Set<Node> nodeSet;
@@ -23,6 +22,7 @@ public class Fruchterman {
     private double temperature;
     private double optimalDistance;
     private double area;
+    private double margin; 
     private Map<Node, Vector2D> pos;
     private Map<Node, Vector2D> disp;
 
@@ -46,6 +46,8 @@ public class Fruchterman {
         this.edgeSet = new HashSet<>(); // edgeSet est un ensemble contenant toutes les arêtes.
         this.iterations = iterations;
         this.temperature = temperature;
+        this.margin = 0.05 * Math.min(width, length);
+ 
         this.area  = this.width * this.length;
         this.pos = new HashMap<>(); // pos est un tableau associatif qui à chaque noeud correspond sa position x (sur l'abscisse ) et sa position y (sur l'ordonnée).
 
@@ -64,16 +66,11 @@ public class Fruchterman {
                 edgeSet.addAll(eachNode.getEdges());
             }
         }
-        this.optimalDistance = Math.sqrt(area / Math.abs(this.nodeSet.size()));
+        this.optimalDistance = Math.sqrt(area / this.nodeSet.size()*10000);
         initialisationPosition();
     }
 
     
-
-    /**
-     * initialisationPosition() est une méthode qui permet de positionner aléatoirement les noeuds dans l'espace en empechant les noeuds de depasser les bords de la fenêtre graphique.
-     * 
-     */
     private void initialisationPosition() {
         // initialisation des noeuds.
         Random rd = new Random(35);
@@ -81,7 +78,6 @@ public class Fruchterman {
             double x = rd.nextDouble() * width ;
             double y = rd.nextDouble() * length;
             pos.put(node, new Vector2D(x, y));
-            //System.out.println("init noeud : (" +node+ ") à la position ("+pos.get(node)+")");
         }
     }
 
@@ -186,6 +182,7 @@ public class Fruchterman {
      */
 
     public void applicationFruchterman() {
+        this.optimalDistance = Math.sqrt(area / Math.abs(this.nodeSet.size()));
 
         for (int i = 1; i <= iterations; i++) {
             
@@ -202,15 +199,7 @@ public class Fruchterman {
                         double normDelta = delta.getNorm();
                         Vector2D deltaDivNormDelta = divNorm(delta, normDelta);
 
-
-                       // System.out.println("***Valeur de Delta entre le noeud "+v+"("+posV+") et le noeud "+u+"("+posU+") = "+delta+"***"); 
-                        //System.out.println("Valeur de normDelta : " + normDelta);
-                        //System.out.println("Valeur de deltaDivNormDelta :  "+deltaDivNormDelta);
-
                         disp.put(v, disp.get(v).add(deltaDivNormDelta.scalarMultiply(repulsiveForce(normDelta))));
-
-                        //System.out.println("******deplacement du noeud "+v+ " : "+disp.get(v).add(deltaDivNormDelta.scalarMultiply(repulsiveForce(normDelta)))+"********");
-
                     }
                 }
             }
@@ -226,8 +215,6 @@ public class Fruchterman {
                 Vector2D deltaDivNormDelta = divNorm(delta, normDelta);
 
                 if (normDelta == 0 || Double.isNaN(normDelta)) {
-                    
-                    //deltaDivNormDelta = new Vector2D(15, 15);
                     continue;
                 } else {
                     deltaDivNormDelta = divNorm(delta, normDelta);
@@ -235,27 +222,15 @@ public class Fruchterman {
 
                 if (Double.isNaN(deltaDivNormDelta.getX()) || Double.isNaN(deltaDivNormDelta.getY())) {
                     System.err.println(" NaN détecté");
-                    //System.out.println("Delta "+delta+ "norm "+normDelta);
                     System.exit(-1);  
                 }
 
-                //System.out.println("***Valeur de Delta entre le noeud "+v+"("+pos.get(v)+") et le noeud "+u+"("+pos.get(u)+") = "+delta+"***"); 
-                //System.out.println("Valeur de normDelta : " + normDelta);
-                //System.out.println("Valeur de deltaDivNormDelta :  "+deltaDivNormDelta);
-
-                //System.out.println("******************************************");
-
                 Vector2D updateDispV = disp.get(v).subtract(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
                 disp.put(v, updateDispV);
-                //System.out.println("***NOUVEAU DEPLACEMENT DE  "+v+": ("+updateDispV+")****");
 
 
                 Vector2D updateDispU = disp.get(u).add(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
                 disp.put(u, updateDispU);
-
-                //System.out.println("***NOUVEAU DEPLACEMENT DE  "+u+": ("+updateDispU+")****");
-
-                //System.out.println("******");
             }
 
             for (Node v : nodeSet) {
@@ -268,26 +243,22 @@ public class Fruchterman {
 
                 pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(minimum)));
 
-                //System.out.println("**********************************");
+                
+                
+                
 
-                //System.out.println("**** nouvelle position de "+v+" est : ("+pos.get(v).add(divNormDisp.scalarMultiply(minimum))+")****");
+                //double newX = Math.min(width-margin, Math.max(margin, pos.get(v).getX()));  
+                //double newY = Math.min(length-margin, Math.max(margin, pos.get(v).getY()));
 
-                //System.out.println("***************");
-
-
-
-                double newX = Math.min(width, Math.max(15, pos.get(v).getX()));  
-                double newY = Math.min(length, Math.max(15, pos.get(v).getY()));  
-
-
-                //System.out.println("*****Coordonnes de v avant mise : ("+newX+";"+newY+")*****");
-                pos.put(v, new Vector2D(newX, newY));
-                //System.out.println("****Coordonnes de v apres mise : ("+newX+";"+newY+")*****");
-
-                //System.out.println("*******************************");
+                //pos.put(v, new Vector2D(newX, newY));
 
             }
-            temperature *= 0.9999;
+            temperature *= 0.99999;
+            
+            fireChangement();
+
+
+        
         }
     }
 

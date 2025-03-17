@@ -7,8 +7,9 @@ import java.util.Set;
 import javax.swing.JPanel;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import model.*;
+import observations.ListenerModel;
 
-public class GraphPanel extends JPanel {
+public class GraphPanel extends JPanel implements ListenerModel {
     private Map<Node,Vector2D> positions;
     private Set<Edge> edges;
     public GraphPanel(Map<Node,Vector2D> positions,Set<Edge> edges){
@@ -20,6 +21,7 @@ public class GraphPanel extends JPanel {
 
     @Override
     public void  paintComponent(Graphics g){
+        super.paintComponent(g);
         
         // dessin des arêtes
         g.setColor(Color.GRAY);
@@ -43,5 +45,10 @@ public class GraphPanel extends JPanel {
             g.drawString(String.valueOf(entry.getKey().getId()) , (int)nodePos.getX()-5, (int) nodePos.getY()+5);
             
         }
+    }
+
+    @Override 
+    public void updateModel(){
+        repaint();
     }
 }

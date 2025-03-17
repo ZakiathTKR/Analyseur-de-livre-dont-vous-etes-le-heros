@@ -33,9 +33,10 @@ public class Main {
         }
 
         try {
-            Fruchterman applyFruchterman = new Fruchterman(1000, 650, ourGraph, 10000, 1); 
-            applyFruchterman.applicationFruchterman();
+            Fruchterman applyFruchterman = new Fruchterman(1200, 690, ourGraph, 10000, 0.5); 
             new Windows(applyFruchterman);
+            applyFruchterman.applicationFruchterman();
+            
         } catch (Exception e) {
             System.out.println("une exception s'est levée : " +e.getMessage()); 
         }
