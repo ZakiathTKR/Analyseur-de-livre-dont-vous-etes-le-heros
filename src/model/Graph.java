@@ -2,48 +2,76 @@ package model;
 
 import java.util.*;
 
-
+/**
+ * La classe Graph représente un graphe composé de noeuds et d'arêtes.
+ * Elle permet d'ajouter des noeuds et d'établir des relations entre eux via des arêtes.
+ * Chaque noeud est associé à un identifiant unique.
+ * 
+ * @author ilyass boukho
+ */
 public class Graph {
-    /**
-     * la classe Graphe, représente l'ensemble des noeuds et des aretes  du livre
-     * @param allnodes, represente tous les noeuds du graphe
-     */
 
+    /**
+     * La collection de tous les noeuds du graphe, où la clé est l'identifiant du noeud
+     * et la valeur est l'objet Node correspondant.
+     */
     private Map<Integer, Node> allNodes;
 
     /**
-     * lorsqu'on appelle le constructeur, il nous construit un graphe, i.e chaque noeud est rassemblé dans un tableau
-     * associatif
+     * Le constructeur crée et initialise un nouveau graphe vide.
+     * Il crée une nouvelle collection pour stocker les noeuds.
      */
-    public Graph(){
+    public Graph() {
         allNodes = new HashMap<>();
     }
 
     /**
-     * dans le livre, on peut ajouter des noeuds, obtenir un noeud specifique, ou tous les noeuds
+     * Ajoute un nouveau noeud au graphe.
+     * 
+     * @param newNode Le noeud à ajouter au graphe.
+     * @ensures Le noeud est ajouté à la collection des noeuds du graphe.
      */
-
-    public void addNode(Node newNode){
-        /**
-         * addNode permet d'ajouter a la collection de noeud existant, un nouveau noeud
-         */
+    public void addNode(Node newNode) {
         allNodes.put(newNode.getId(), newNode);
     }
 
-    public Map<Integer, Node> getAllNode(){
-        /**
-         * getAllNode nous permets d'obtenir tous les noeuds
-         *@ensures  
-         *@return renvoie l'ensemble des noeuds
-         */
+    /**
+     * Permet d'obtenir tous les noeuds du graphe.
+     * 
+     * @return Une Map contenant tous les noeuds du graphe, où la clé est l'identifiant du noeud
+     *         et la valeur est l'objet Node correspondant.
+     */
+    public Map<Integer, Node> getAllNode() {
         return allNodes;
     }
-    
 
-    public Node getNode(int idOfNode){
-        /**
-         * getNode permet de recuperer un noeud specifique a partir de son id
-         */
+    /**
+     * Permet de récupérer un noeud spécifique à partir de son identifiant.
+     * 
+     * @param idOfNode L'identifiant du noeud à récupérer.
+     * @return Le noeud correspondant à l'identifiant spécifié, ou null si aucun noeud n'est trouvé.
+     */
+    public Node getNode(int idOfNode) {
         return allNodes.get(idOfNode);
+    }
+
+    /**
+     * Permet de supprimer un noeud du graphe en fonction de son identifiant.
+     * 
+     * @param idOfNode L'identifiant du noeud à supprimer.
+     * @ensures Le noeud correspondant à l'identifiant est supprimé du graphe.
+     */
+    public void removeNode(int idOfNode) {
+        allNodes.remove(idOfNode);
+    }
+
+    /**
+     * Retourne une représentation sous forme de chaîne de caractères de tous les noeuds du graphe.
+     * 
+     * @return Une chaîne contenant une liste de tous les noeuds sous forme de texte.
+     */
+    @Override
+    public String toString() {
+        return allNodes.values().toString();
     }
 }
