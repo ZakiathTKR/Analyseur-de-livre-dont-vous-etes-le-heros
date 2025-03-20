@@ -54,9 +54,4 @@ public class ShortPath{
         return path;
     }
 
-    public void printShortPath(Node target){
-        List<Node> path = getShortPath(target);
-        System.out.println("Le chemin le plus court : " + path);
-
-    }
 }
