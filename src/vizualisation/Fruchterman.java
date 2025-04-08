@@ -276,7 +276,7 @@ public class Fruchterman extends AbstractListenableModel{
                 pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(minimum)));
             }
 
-            temperature *= 0.9999;        
+            temperature *= 0.999999999;        
             fireChangement();      
         }
         updatePosition();   

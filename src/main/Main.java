@@ -11,7 +11,7 @@ import java.awt.*;
 
 
 /**
- * Main est point d'entrée du logiciel, elle permet de le lancer.
+ * Main est point d'entrée du programme.
  */
 public class Main {
     public static void main(String [] args) throws IOException {
@@ -22,7 +22,7 @@ public class Main {
         //String path4 = "books/aventure-ambigue.txt";
 
         TxtParser parsingLdveh = new TxtParser(path1);
-        Graph ourGraph = parsingLdveh.parse();
+        Graph graph = parsingLdveh.parse();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Dimension screenSize = toolkit.getScreenSize();
         double screenWidth = screenSize.width-80;
@@ -30,16 +30,16 @@ public class Main {
         
 
 
-        for(Map.Entry<Integer, Node> eachPairKV : ourGraph.getAllNode().entrySet()){
-            System.out.println("Node : "+eachPairKV.getKey());
+        for(Map.Entry<Integer, Node> entry : graph.getAllNode().entrySet()){
+            System.out.println("Node : "+entry.getKey());
             System.out.println("******");
-            System.out.println("Description : "+eachPairKV.getValue().getText());
+            System.out.println("Description : "+entry.getValue().getText());
             System.out.println("****************");
-            System.out.println("Edges : "+eachPairKV.getValue().getEdges());
+            System.out.println("Edges : "+entry.getValue().getEdges());
         }
 
         try {
-            Fruchterman applyFruchterman = new Fruchterman(screenWidth, screenHeight, ourGraph, 1500, 0.8); 
+            Fruchterman applyFruchterman = new Fruchterman(screenWidth, screenHeight, graph, 1500, 0.9999); 
             new Windows(applyFruchterman);
             applyFruchterman.applicationFruchterman();
             
