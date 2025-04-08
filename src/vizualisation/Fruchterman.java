@@ -1,10 +1,10 @@
 package vizualisation;
 
-import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
+import org.apache.commons.math3.geometry.euclidean.twod.Vector2D; // pour la manipulation des vecteurs à deux dimensions.
 import java.util.*;
 
 import model.*;
-import observations.AbstractListenableModel;
+import observers.AbstractListenableModel;
 
 
 /**
@@ -15,7 +15,7 @@ import observations.AbstractListenableModel;
  */
 public class Fruchterman extends AbstractListenableModel{
     private double width;
-    private double length;
+    private double height;
     private Set<Node> nodeSet;
     private Set<Edge> edgeSet;
     private int iterations;
@@ -28,67 +28,67 @@ public class Fruchterman extends AbstractListenableModel{
     /**
      * Le constructeur Fruchterman instancie un algorithme de Fruchterman-reingold
      * 
-     * @param width       Largeur de la fenêtre (cadre de la visualisation).
-     * @param length      Hauteur de la fenêtre (cadre de la visualisation).
-     * @param ourGraph    Le Graphe sur lequel, l'algorithme est appliqué.
+     * @param width       Largeur de la fenêtre
+     * @param height      Hauteur de la fenêtre.
+     * @param graph    Le Graphe sur lequel, l'algorithme est appliqué.
      * @param iterations  Le nombre d'itérations de l'algorithme.
      * @param temperature La température permettant de stabiliser les noeuds.
-     * @requires width != null && length != null.
-     * @requires ourGraph != null && iterations > 0 && temperature > 0.
+     * @requires width != null && height != null.
+     * @requires graph != null && iterations > 0 && temperature > 0.
      * @return initialise les noeuds à des positions aléatoires dans un espace 2D.
      */
 
-    public Fruchterman(double width, double length, Graph ourGraph, int iterations, double temperature) {
+    public Fruchterman(double width, double height, Graph graph, int iterations, double temperature) {
         this.width = width;
-        this.length = length;
-        this.nodeSet = new HashSet<>(); // nodeSet est un ensemble contenant tous les noeuds.
-        this.edgeSet = new HashSet<>(); // edgeSet est un ensemble contenant toutes les arêtes.
+        this.height = height;
+        this.nodeSet = new HashSet<>();
+        this.edgeSet = new HashSet<>();
         this.iterations = iterations;
         this.temperature = temperature;
  
-        this.area  = this.width * this.length;
-        this.pos = new HashMap<>(); // pos est un tableau associatif qui à chaque noeud correspond sa position x (sur l'abscisse ) et sa position y (sur l'ordonnée).
+        this.area  = this.width * this.height; // l'aire de la fenetre graphique
+        this.pos = new HashMap<>(); // collection contenant les positions de chaque noeuds
 
-        this.disp = new HashMap<>(); // disp est egalement un tableau qui à chaque noeud correspond un vecteur de déplacement.
+        this.disp = new HashMap<>(); // collection contenant un vecteur de déplacement de chaque noeud.
 
-        if (ourGraph.getAllNode() == null || ourGraph.getAllNode().isEmpty()) {
-            throw new IllegalStateException("Le graphe ne contient aucun noeud.");
+        if (graph.getAllNode().isEmpty()) {
+            System.out.println("Le graphe ne contient aucun noeud.");
+            System.exit(1);
         }
 
-        for (Node node : ourGraph.getAllNode().values()) {
+        for (Node node : graph.getAllNode().values()) {
             this.nodeSet.add(node);
         }
 
-        for (Node eachNode : nodeSet) {
-            if (eachNode.getEdges() != null) {
-                edgeSet.addAll(eachNode.getEdges());
+        for (Node node : nodeSet) {
+            if (node.getEdges() != null) {
+                edgeSet.addAll(node.getEdges());
             }
         }
-        this.optimalDistance = Math.sqrt(area / this.nodeSet.size())* 0.3;
+        this.optimalDistance = Math.sqrt(area / this.nodeSet.size());
         initialisationPosition();
     }
 
     
     private void initialisationPosition() {
-        // initialisation des noeuds.
-        Random rd = new Random(35);
+        Random rd = new Random(1);
         for (Node node : nodeSet) {
             double x = rd.nextDouble() * width ;
-            double y = rd.nextDouble() * length;
+            double y = rd.nextDouble() * height;
             pos.put(node, new Vector2D(x, y));
         }
     }
 
     /**
-     * getWidth est une methode permettant de recupérer la largeur de la fenếtre.
-     * @return la largeur de la fenetre.
+     * methode permettant de recupérer la largeur de la fenếtre.
+     * @return la largeur de la fenetre, de type double.
      */
     public double getWidth() {
         return this.width;
     }
 
     /**
-     * setWidth, est une méthode mutatrice qui modifie la largeur de la fenêtre.
+     * méthode qui modifie la largeur de la fenêtre.
      * @param width une variable de type double qui est la nouvelle valeur de la largeur de fenètre.
      */
     public void setWidth(double width) {
@@ -96,23 +96,23 @@ public class Fruchterman extends AbstractListenableModel{
     }
 
     /**
-     * getLength est une methode permettant de recupérer la hauteur de la fenếtre.
-     * @return la hauteur de la fenêtre.
+     * methode permettant de recupérer la hauteur de la fenếtre.
+     * @return la hauteur de la fenêtre, de type double.
      */
-    public double getLength() {
-        return this.length;
+    public double getheight() {
+        return this.height;
     }
 
     /**
-     * setLength, est une méthode mutatrice qui modifie la hauteur de la fenêtre.
-     * @param length une variable de type double qui est la nouvelle hauteur voulue de la fenetre. 
+     * méthode qui modifie la hauteur de la fenêtre.
+     * @param height une variable de type double qui est la nouvelle hauteur de la fenetre. 
      */
-    public void setLength(double length) {
-        this.length = length;
+    public void setheight(double height) {
+        this.height = height;
     }
 
     /**
-     * getIterations permet d'obtenir le nombre d'itérations effectués par l'algorithme.
+     *  permet d'obtenir le nombre d'itérations effectués par l'algorithme.
      * @return le nombre d'itérations de l'algorithme
      */
     public int getIterations() {
@@ -120,8 +120,8 @@ public class Fruchterman extends AbstractListenableModel{
     }
 
     /**
-     * est une méthode mutatrice qui modifie le nombre d'iterations de l'algorithme.
-     * @param iterations une valeur entière
+     * méthode qui modifie le nombre d'iterations de l'algorithme.
+     * @param iterations une valeur entière.
      */
     public void setIterations(int iterations) {
         this.iterations = iterations;
@@ -142,11 +142,11 @@ public class Fruchterman extends AbstractListenableModel{
     
 
     /**
-     * attractiveForce() calcule la force attractive entre deux noeuds liés par une arête, ce qui leur permet de se rapprocher.
+     * attractiveForce() calcule la force attractive entre deux noeuds.
      * @param distance une variable de type double représentant la distance entre deux noeuds.
      * @requires distance > 0
      * @ensures resultat > 0
-     * @return la force attractive entre deux noeuds.
+     * @return la valeur de la force attractive entre deux noeuds.
      */
     private double attractiveForce(double distance) {
         return Math.pow(distance, 2) / optimalDistance;
@@ -157,7 +157,7 @@ public class Fruchterman extends AbstractListenableModel{
      * @param distance de type double, est la distance entre deux noeuds.
      * @requires distance > 0
      * @ensures resultat > 0
-     * @return la force repulsive entre deux noeuds.
+     * @return la valeur de la force repulsive entre deux noeuds.
      */
 
     private double repulsiveForce(double distance) {
@@ -175,12 +175,50 @@ public class Fruchterman extends AbstractListenableModel{
         return vector.scalarMultiply(1 / normVector);
     }
 
+
     /**
-     * applicationFruchterman, c'est la methode principale de l'algorithme, c'est elle qui s'occupe d'appliquer les forces.
+     * Methode permettant de gérer le positionnement des noeuds dans le cadre.
+     */
+  
+    
+     private void updatePosition() {
+    
+        double minX = 0, minY = 0;
+        double maxX = this.width, maxY = this.height;
+        
+        for (Node node : nodeSet) {
+            Vector2D p = pos.get(node);
+            minX = Math.min(minX, p.getX());
+            minY = Math.min(minY, p.getY());
+            maxX = Math.max(maxX, p.getX());
+            maxY = Math.max(maxY, p.getY());
+        }
+        
+        for (Node node : nodeSet) {
+            Vector2D currentPos = pos.get(node);
+            double newX = currentPos.getX() - minX;
+            double newY = currentPos.getY() - minY;
+            pos.put(node, new Vector2D(newX, newY));
+        }
+        
+        double scaleX = width / (maxX - minX);
+        double scaleY = height / (maxY - minY);
+        double scale = Math.min(scaleX, scaleY);
+        
+        for (Node node : nodeSet) {
+            Vector2D currentPos = pos.get(node);
+            double newX = currentPos.getX() * scale;
+            double newY = currentPos.getY() * scale;
+            pos.put(node, new Vector2D(newX, newY));
+        }
+    }
+    
+
+    /**
+     * methode appliquant l'algorithme de force sur un graphe.
      */
 
     public void applicationFruchterman() {
-        //this.optimalDistance = Math.sqrt(area / Math.abs(this.nodeSet.size()));
 
         for (int i = 1; i <= iterations; i++) {
             
@@ -202,8 +240,9 @@ public class Fruchterman extends AbstractListenableModel{
                 }
             }
 
+             // Force d'attraction
             for (Edge e : edgeSet) {
-                // Force d'attraction
+               
                 Node v = e.getSourceNode();
                 Node u = e.getDestinationNode();
 
@@ -225,36 +264,21 @@ public class Fruchterman extends AbstractListenableModel{
 
                 Vector2D updateDispV = disp.get(v).subtract(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
                 disp.put(v, updateDispV);
-
-
                 Vector2D updateDispU = disp.get(u).add(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
                 disp.put(u, updateDispU);
             }
 
             for (Node v : nodeSet) {
-
                 Vector2D dispV = disp.get(v);
                 double normVdisp = dispV.getNorm();
                 Vector2D divNormDisp = divNorm(dispV, normVdisp);
-
                 double minimum = Math.min(normVdisp, temperature); 
-
                 pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(minimum)));
-
-                
-                
-                double newX = Math.min(width, Math.max(1, pos.get(v).getX()));  
-                double newY = Math.min(length, Math.max(1, pos.get(v).getY())); 
-                pos.put(v, new Vector2D(newX, newY)); 
-
             }
-            temperature *= 0.999999;
-            
-            fireChangement();
 
-
-        
+            temperature *= 0.9999;        
+            fireChangement();      
         }
+        updatePosition();   
     }
-
 }

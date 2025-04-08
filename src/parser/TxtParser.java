@@ -7,143 +7,125 @@ import java.util.regex.*;
 import model.*;
 
 /**
- * la classe TxtParser, est une classe permettant d'implémenter la logique d'un parseur d'un fichier de type Texte. 
+ * La classe TxtParser réalise le parsage d'un fichier texte pour construire un graphe
+ * en détectant les noeuds et les liens entre ces noeuds.
  */
-
 public class TxtParser {
+
     private String filePath;
+    private String regexNode = "^\\d+$";
+    private String regexEdge = "Rendez-vous au\\s+(\\d+)";
 
     /**
-     * public TxtParseur est le constructeur de la classe TxtParseur
-     * @param filePath une variable de type chaine de caractère (String) qui represente le chemin du fichier à parser. De préference, privilégier les chemins relatifs aux chemins absolus
+     * Constructeur prenant en argument le chemin d'un fichier au format txt afin de réaliser le parsage.
+     *
+     * @param filePath le chemin du fichier à parser, de type String.
+     * @requires filePath soit de type String, non nulle et valide.
+     * @ensures le chemin est bien initialisé.
      */
-
-    public TxtParser(String filePath){
-        this.filePath = filePath; 
-    }
-        /**
-         * Paragraph est une classe intermediaire permettant de stocker temporairement,
-         * l'id et le contenu d'un paragraphe avant de les transformer en un Node. 
-         * 
-         * @param id, l'identifiant du paragraphe.
-         * @param content, tout le contenu du paragraphe. 
-         * @requires id > 0 
-         * @requires content != null
-         * @ensures this.id = id && this.content.equals(content) == true
-         */
-
-    private class Paragraph{
-        int id; 
-        String content; 
-
-        public Paragraph (int id, String content){
-            this.id = id; 
-            this.content = content; 
-        }
+    public TxtParser(String filePath) {
+        this.filePath = filePath;
     }
 
-    String regexpParagraph = "^\\d+$";
-    String regexpRdvAu = "Rendez-vous au\\s+(\\d+)";
-
-
-
-    private List<Paragraph> findParagraph (){
-
-        List<Paragraph> listOfParagraphs = new ArrayList<>();
-        try {
-            BufferedReader buffer = new BufferedReader(new FileReader(filePath));
-            String theLine;
-
-            // buffer.readLine lit chaque ligne du fichier jusqu'à ce qu'il n'y ait plus rien à lire.
-            while((theLine = buffer.readLine())!= null ){
-                theLine = theLine.trim();
-                if(theLine.isEmpty()){
-                    continue;
-                }
-                if(theLine.matches(regexpParagraph) == false){
-                    continue;
-                }
-                int numberMatch = Integer.parseInt(theLine);
-                StringBuilder sb = new StringBuilder();
-                buffer.mark(500); // marquage de la position pour pouvoir revenir juste après.
-
-                while ((theLine = buffer.readLine()) != null){
-                    if (theLine.matches(regexpParagraph) == true){
-                        buffer.reset();
-                        break;
-                    }
-                    sb.append(theLine).append("\n");
-                    buffer.mark(500);
-                }
-
-                String text = sb.toString().trim();
-                listOfParagraphs.add(new Paragraph(numberMatch, text));
-            }
-
-            buffer.close();
-            
-        } catch (Exception e) {
-            System.out.println("Erreur : " +e.getMessage());
-        }
-         return listOfParagraphs;
+    /**
+     * Retourne l'expression régulière de type String utilisée pour detecter un noeud.
+     * @return la chaîne de caractères regexNode.
+     */
+    public String getRegexNode(){
+        return this.regexNode;
+    }
+    
+    /**
+     * Retourne l'expression régulière de type String utilisée pour detecter les aretes.
+     * @return l'expression réguliere pour la detection des aretes.
+     */
+    public String getRegexEdge(){
+        return this.regexEdge;
     }
 
-        /**
-         * findEdge est la methode qui permet de detecter les arêtes du livre et les ajoutes au graphe.
-         * @ensures, toutes les arêtes seront créées.
-         */
-
-    private void findEdge(Node nodeBook, Map<Integer, Node> mapNode, Graph graphBook){
-
-        Pattern patternRdvAu = Pattern.compile(regexpRdvAu, Pattern.CASE_INSENSITIVE);
-        Matcher matcherRdvAu = patternRdvAu.matcher(nodeBook.getText());
-
-        while (matcherRdvAu.find() == true){ // tant qu'une correspondance avec le matcher est trouvée.
-            int targetNodeId = Integer.parseInt(matcherRdvAu.group(1));
-            if(mapNode.containsKey(targetNodeId) == false){
-                Node newNode = new Node(targetNodeId, " ");
-                mapNode.put(targetNodeId, newNode);
-                graphBook.addNode(newNode);
-            }
-            Node targetNode = mapNode.get(targetNodeId);
-
-            // on créé une nouvelle arête et l'ajoute au graphe
-            Edge newEdge = new Edge(nodeBook, targetNode);
-            nodeBook.addEdge(newEdge);
-
-        }
+    /**
+     * modifie l'expression régulière pour la detection des noeuds.
+     *
+     * @param regexNode la nouvelle expression régulière à utiliser.
+     * @requires regexNode != null
+     * @ensures this.regexNode = regexNode
+     */
+    public void setRegexNode(String regexNode){
+        this.regexNode = regexNode;
     }
 
-        /**
-         * parsing est la méthode chargé de parser complètement le LDVEH.
-         * 
-         * @requires filepath, soit valide.
-         * @ensures thegraph contiendra, tous les noeuds et les arêtes.
-         * @return theGraph.
-         */
+    /**
+     * modifie l'expression régulière pour la detection des aretes.
+     *
+     * @param regexEdge, de type String, la nouvelle expression régulière à utiliser.
+     * @requires regexEdge != null
+     * @ensures this.regexEdge = regexEdge
+     */
+    public void setRegexEdge(String regexEdge){
+        this.regexEdge = regexEdge;
+    }
 
-    public Graph parsing (){
+    /**
+     * Réalise le parsage du fichier texte pour construire le graphe à travers la détection
+     * des noeuds et la création des liens entre ces noeuds.
+     *
+     * @return un Graph contenant l'ensemble des noeuds et arêtes.
+     * @requires filePath != null
+     * @ensures graph contient tous les noeuds ainsi que leurs aretes.
+     */
+    public Graph parse() {
+        Graph graph = new Graph();
 
-        Graph theGraph = new Graph();
+        // Map dans laquelle seront stockés les noeuds.
         Map<Integer, Node> nodeMap = new HashMap<>();
 
-        // lecture des paragraphes
-        List<Paragraph> paragraphs = findParagraph();
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                if (line.isEmpty() || !line.matches(regexNode)) {
+                    continue;
+                }
+                int paragraphId = Integer.parseInt(line);
+                StringBuilder contentBuilder = new StringBuilder();
 
-        // on crée les noeuds à partir du pargraphe lu et on les ajoute au graphe.
-        for (Paragraph pgr : paragraphs) {
-            Node node1 = new Node(pgr.id , pgr.content);
-            nodeMap.put(node1.getId(), node1);
-            theGraph.addNode(node1);
+                // Utilisation de mark et reset pour revenir en arrière dès qu'un nouvel identifiant est trouvé.
+                reader.mark(1000); 
+                while ((line = reader.readLine()) != null) {
+                    if (line.matches(regexNode)) {
+                        reader.reset();
+                        break;
+                    }
+                    contentBuilder.append(line).append("\n");
+                    reader.mark(1000);
+                }
+                String content = contentBuilder.toString().trim();
+                Node node = new Node(paragraphId, content);
+                nodeMap.put(paragraphId, node);
+                graph.addNode(node);
+            }
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la lecture du fichier : " + e.getMessage());
         }
 
-        // on crée les arêtes.
-        for (Node nd : nodeMap.values()) {
-            findEdge(nd, nodeMap, theGraph);
+        for (Node node : nodeMap.values()) {
+            Pattern pattern = Pattern.compile(regexEdge, Pattern.CASE_INSENSITIVE);
+            Matcher matcher = pattern.matcher(node.getText());
+            
+            while (matcher.find()) {
+                int targetId = Integer.parseInt(matcher.group(1));
+                Node targetNode;
+                if (!nodeMap.containsKey(targetId)) {
+                    targetNode = new Node(targetId, " ");
+                    nodeMap.put(targetId, targetNode);
+                    graph.addNode(targetNode);
+                } else {
+                    targetNode = nodeMap.get(targetId);
+                }
+                Edge edge = new Edge(node, targetNode);
+                node.addEdge(edge);
+            }
         }
-
-        return theGraph;
-
+        return graph;
     }
-   
 }

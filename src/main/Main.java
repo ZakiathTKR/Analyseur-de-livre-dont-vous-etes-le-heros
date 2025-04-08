@@ -22,10 +22,10 @@ public class Main {
         //String path4 = "books/aventure-ambigue.txt";
 
         TxtParser parsingLdveh = new TxtParser(path1);
-        Graph ourGraph = parsingLdveh.parsing();
+        Graph ourGraph = parsingLdveh.parse();
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Dimension screenSize = toolkit.getScreenSize();
-        double screenWidth = screenSize.width-30;
+        double screenWidth = screenSize.width-80;
         double screenHeight = screenSize.height-80;
         
 
@@ -39,7 +39,7 @@ public class Main {
         }
 
         try {
-            Fruchterman applyFruchterman = new Fruchterman(screenWidth, screenHeight, ourGraph, 500000000, 0.03); 
+            Fruchterman applyFruchterman = new Fruchterman(screenWidth, screenHeight, ourGraph, 1500, 0.8); 
             new Windows(applyFruchterman);
             applyFruchterman.applicationFruchterman();
             

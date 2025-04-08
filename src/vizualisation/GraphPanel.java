@@ -7,7 +7,7 @@ import java.util.Set;
 import javax.swing.JPanel;
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import model.*;
-import observations.ListenerModel;
+import observers.ListenerModel;
 
 public class GraphPanel extends JPanel implements ListenerModel {
     private Map<Node,Vector2D> positions;
@@ -23,7 +23,7 @@ public class GraphPanel extends JPanel implements ListenerModel {
     public void  paintComponent(Graphics g){
         super.paintComponent(g);
         
-        // dessin des arêtes
+
         g.setColor(Color.GRAY);
         for(Edge edge : edges){
             Node nodeSource = edge.getSourceNode();
@@ -35,7 +35,7 @@ public class GraphPanel extends JPanel implements ListenerModel {
             }
         }                             
         
-        // dessin des noeuds.
+
         for(Map.Entry<Node,Vector2D> entry : positions.entrySet()){
             Vector2D nodePos = entry.getValue();
             g.setColor(Color.BLUE);
