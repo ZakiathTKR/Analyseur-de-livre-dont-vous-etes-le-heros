@@ -67,11 +67,12 @@ public class Fruchterman extends AbstractListenableModel{
         }
         this.optimalDistance = Math.sqrt(area / this.nodeSet.size());
         initialisationPosition();
+        
     }
 
     
     private void initialisationPosition() {
-        Random rd = new Random(1);
+        Random rd = new Random(34);
         for (Node node : nodeSet) {
             double x = rd.nextDouble() * width ;
             double y = rd.nextDouble() * height;
@@ -176,12 +177,15 @@ public class Fruchterman extends AbstractListenableModel{
     }
 
 
+
     /**
-     * Methode permettant de gérer le positionnement des noeuds dans le cadre.
+     * PAS TRES FONCTIONNELLE.
+     * 
+     * Methode permettant de gérer le positionnement des noeuds dans le cadre. (à retravailler plus tard)
      */
   
     
-     private void updatePosition() {
+     /*private void updatePosition() {
     
         double minX = 0, minY = 0;
         double maxX = this.width, maxY = this.height;
@@ -211,8 +215,7 @@ public class Fruchterman extends AbstractListenableModel{
             double newY = currentPos.getY() * scale;
             pos.put(node, new Vector2D(newX, newY));
         }
-    }
-    
+    }*/
 
     /**
      * methode appliquant l'algorithme de force sur un graphe.
@@ -273,12 +276,13 @@ public class Fruchterman extends AbstractListenableModel{
                 double normVdisp = dispV.getNorm();
                 Vector2D divNormDisp = divNorm(dispV, normVdisp);
                 double minimum = Math.min(normVdisp, temperature); 
-                pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(minimum)));
+                pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(minimum))); 
             }
-
-            temperature *= 0.999999999;        
-            fireChangement();      
+        
+            temperature *= 0.999;        
+            fireChangement();   
+             
         }
-        updatePosition();   
+        //updatePosition(); 
     }
 }
