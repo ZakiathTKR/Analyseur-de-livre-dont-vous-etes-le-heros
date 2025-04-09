@@ -284,5 +284,7 @@ public class Fruchterman extends AbstractListenableModel{
              
         }
         //updatePosition(); 
+        System.out.println("Fin des itérations");
+        
     }
 }

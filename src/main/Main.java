@@ -4,48 +4,43 @@ import model.*;
 import parser.TxtParser;
 import vizualisation.*;
 
-import java.io.IOException;
-import java.util.*;
-
 import java.awt.*;
-
+import java.io.*;
 
 /**
- * Main est point d'entrée du programme.
+ * Classe principale du projet.
+ * On peut lancer le programme en donnant 2 arguments :
+ * 1. Le chemin du fichier du livre.
+ * 2. Ce qu’on veut faire : soit "viz" pour voir le graphe, soit "analyse" ou "combat".
  */
 public class Main {
-    public static void main(String [] args) throws IOException {
 
-        String path1 = "books/df-06-le-labyrinthe-de-la-mort.txt";
-        //String path2 = "books/df-34-le-voleur-d-ames.txt";
-        //String path3 = "books/fichiertest.txt";
-        //String path4 = "books/aventure-ambigue.txt";
+    public static void main(String[] args) throws IOException {
 
-        TxtParser parsingLdveh = new TxtParser(path1);
-        Graph graph = parsingLdveh.parse();
-        Toolkit toolkit = Toolkit.getDefaultToolkit();
-        Dimension screenSize = toolkit.getScreenSize();
-        double screenWidth = screenSize.width-80;
-        double screenHeight = screenSize.height-80;
+        String filePath = args[0];
+        String mode = args[1];
+
+        TxtParser parser = new TxtParser(filePath);
+        Graph graph = parser.parse();
+
+
+        // mode visualisation
+        if (mode.equalsIgnoreCase("visualisation")) {
+            Toolkit toolkit = Toolkit.getDefaultToolkit();
+            Dimension screenSize = toolkit.getScreenSize();
+            double width = screenSize.getWidth() - 80;
+            double height = screenSize.getHeight() - 80;
+
+            try {
+                Fruchterman fruchterman = new Fruchterman(width, height, graph, 10000, 0.997);
+                new Windows(fruchterman);
+                fruchterman.applicationFruchterman();
+            } catch (Exception e) {
+                System.out.println("Erreur dans la visualisation : " + e.getMessage());
+            }
+        }
+        // mode analyse. 
+
         
-
-
-        for(Map.Entry<Integer, Node> entry : graph.getAllNode().entrySet()){
-            System.out.println("Node : "+entry.getKey());
-            System.out.println("******");
-            System.out.println("Description : "+entry.getValue().getText());
-            System.out.println("****************");
-            System.out.println("Edges : "+entry.getValue().getEdges());
-        }
-
-        try {
-            Fruchterman applyFruchterman = new Fruchterman(screenWidth, screenHeight, graph, 1500, 0.9999); 
-            new Windows(applyFruchterman);
-            applyFruchterman.applicationFruchterman();
-            
-        } catch (Exception e) {
-            System.out.println("une exception s'est levée : " +e.getMessage()); 
-        }
-
     }
 }

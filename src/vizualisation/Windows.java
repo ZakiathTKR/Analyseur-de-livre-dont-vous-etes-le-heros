@@ -3,17 +3,25 @@ package vizualisation;
 import javax.swing.*;
 import java.awt.*;
 
+
+/**
+ * Classe representant la fenêtre Jframe
+ */
 public class Windows extends JFrame {
     private GraphPanel panel;
 
+    /**
+     * Constructeur de la fenêtre graphique
+     * @param frucht, l'algoithme de fruchterman
+     */
     public Windows(Fruchterman frucht) {
         
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Dimension screenSize = toolkit.getScreenSize();
-        int screenWidth = screenSize.width-80;
-        int screenHeight = screenSize.height-80;
+        int screenWidth = screenSize.width;
+        int screenHeight = screenSize.height;
         
-        this.setTitle("analyseur de ldveh");
+        this.setTitle("Analyseur de Livre Dont Vous êtes le Heros");
         this.setSize(screenWidth, screenHeight);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLocationRelativeTo(null);
