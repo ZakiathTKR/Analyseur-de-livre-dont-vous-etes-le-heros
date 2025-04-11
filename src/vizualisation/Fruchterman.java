@@ -6,22 +6,22 @@ import java.util.*;
 import model.*;
 import observers.AbstractListenableModel;
 
-
 /**
  * La classe Fruchterman permet d'implémenter l'algorithme de force de
  * Fruchterman-Reingold consistant en la visualisation d'un graphe.
  * 
  * @author bright Gle , ilyass Boukho and Zakiath Toukourou
  */
-public class Fruchterman extends AbstractListenableModel{
+public class Fruchterman extends AbstractListenableModel {
     private double width;
     private double height;
+    private Graph graph;
     private Set<Node> nodeSet;
     private Set<Edge> edgeSet;
     private int iterations;
     private double temperature;
     private double optimalDistance;
-    private double area; 
+    private double area;
     private Map<Node, Vector2D> pos;
     private Map<Node, Vector2D> disp;
 
@@ -30,7 +30,7 @@ public class Fruchterman extends AbstractListenableModel{
      * 
      * @param width       Largeur de la fenêtre
      * @param height      Hauteur de la fenêtre.
-     * @param graph    Le Graphe sur lequel, l'algorithme est appliqué.
+     * @param graph       Le Graphe sur lequel, l'algorithme est appliqué.
      * @param iterations  Le nombre d'itérations de l'algorithme.
      * @param temperature La température permettant de stabiliser les noeuds.
      * @requires width != null && height != null.
@@ -41,12 +41,13 @@ public class Fruchterman extends AbstractListenableModel{
     public Fruchterman(double width, double height, Graph graph, int iterations, double temperature) {
         this.width = width;
         this.height = height;
+        this.graph = graph;
         this.nodeSet = new HashSet<>();
         this.edgeSet = new HashSet<>();
         this.iterations = iterations;
         this.temperature = temperature;
- 
-        this.area  = this.width * this.height; // l'aire de la fenetre graphique
+
+        this.area = this.width * this.height; // l'aire de la fenetre graphique
         this.pos = new HashMap<>(); // collection contenant les positions de chaque noeuds
 
         this.disp = new HashMap<>(); // collection contenant un vecteur de déplacement de chaque noeud.
@@ -67,14 +68,13 @@ public class Fruchterman extends AbstractListenableModel{
         }
         this.optimalDistance = Math.sqrt(area / this.nodeSet.size());
         initialisationPosition();
-        
+
     }
 
-    
     private void initialisationPosition() {
-        Random rd = new Random(34);
+        Random rd = new Random(3);
         for (Node node : nodeSet) {
-            double x = rd.nextDouble() * width ;
+            double x = rd.nextDouble() * width;
             double y = rd.nextDouble() * height;
             pos.put(node, new Vector2D(x, y));
         }
@@ -82,6 +82,7 @@ public class Fruchterman extends AbstractListenableModel{
 
     /**
      * methode permettant de recupérer la largeur de la fenếtre.
+     * 
      * @return la largeur de la fenetre, de type double.
      */
     public double getWidth() {
@@ -90,7 +91,9 @@ public class Fruchterman extends AbstractListenableModel{
 
     /**
      * méthode qui modifie la largeur de la fenêtre.
-     * @param width une variable de type double qui est la nouvelle valeur de la largeur de fenètre.
+     * 
+     * @param width une variable de type double qui est la nouvelle valeur de la
+     *              largeur de fenètre.
      */
     public void setWidth(double width) {
         this.width = width;
@@ -98,6 +101,7 @@ public class Fruchterman extends AbstractListenableModel{
 
     /**
      * methode permettant de recupérer la hauteur de la fenếtre.
+     * 
      * @return la hauteur de la fenêtre, de type double.
      */
     public double getheight() {
@@ -106,14 +110,17 @@ public class Fruchterman extends AbstractListenableModel{
 
     /**
      * méthode qui modifie la hauteur de la fenêtre.
-     * @param height une variable de type double qui est la nouvelle hauteur de la fenetre. 
+     * 
+     * @param height une variable de type double qui est la nouvelle hauteur de la
+     *               fenetre.
      */
     public void setheight(double height) {
         this.height = height;
     }
 
     /**
-     *  permet d'obtenir le nombre d'itérations effectués par l'algorithme.
+     * permet d'obtenir le nombre d'itérations effectués par l'algorithme.
+     * 
      * @return le nombre d'itérations de l'algorithme
      */
     public int getIterations() {
@@ -122,6 +129,7 @@ public class Fruchterman extends AbstractListenableModel{
 
     /**
      * méthode qui modifie le nombre d'iterations de l'algorithme.
+     * 
      * @param iterations une valeur entière.
      */
     public void setIterations(int iterations) {
@@ -140,11 +148,20 @@ public class Fruchterman extends AbstractListenableModel{
         return edgeSet;
     }
 
-    
+    /**
+     * Renvoie le graphe utilisé par l'algorithme.
+     * 
+     * @return le graphe complet de type Graph.
+     */
+    public Graph getGraph() {
+        return this.graph;
+    }
 
     /**
      * attractiveForce() calcule la force attractive entre deux noeuds.
-     * @param distance une variable de type double représentant la distance entre deux noeuds.
+     * 
+     * @param distance une variable de type double représentant la distance entre
+     *                 deux noeuds.
      * @requires distance > 0
      * @ensures resultat > 0
      * @return la valeur de la force attractive entre deux noeuds.
@@ -155,6 +172,7 @@ public class Fruchterman extends AbstractListenableModel{
 
     /**
      * repulsiveForce calcule la force répulsive entre deux noeuds.
+     * 
      * @param distance de type double, est la distance entre deux noeuds.
      * @requires distance > 0
      * @ensures resultat > 0
@@ -166,7 +184,9 @@ public class Fruchterman extends AbstractListenableModel{
     }
 
     /**
-     * divNorm effectue la division d'un vecteur par sa norme, ceci permet davantage de normaliser un vecteur.
+     * divNorm effectue la division d'un vecteur par sa norme, ceci permet davantage
+     * de normaliser un vecteur.
+     * 
      * @param vector     un point ou un vecteur avec des coordonnés x et y
      * @param normVector la norme du vecteur en parametre.
      * @return le produit scalaire entre le vecteur et l'inverse de sa norme.
@@ -176,46 +196,46 @@ public class Fruchterman extends AbstractListenableModel{
         return vector.scalarMultiply(1 / normVector);
     }
 
-
-
     /**
      * PAS TRES FONCTIONNELLE.
      * 
-     * Methode permettant de gérer le positionnement des noeuds dans le cadre. (à retravailler plus tard)
+     * Methode permettant de gérer le positionnement des noeuds dans le cadre. (à
+     * retravailler plus tard)
      */
-  
-    
-     /*private void updatePosition() {
-    
-        double minX = 0, minY = 0;
-        double maxX = this.width, maxY = this.height;
-        
-        for (Node node : nodeSet) {
-            Vector2D p = pos.get(node);
-            minX = Math.min(minX, p.getX());
-            minY = Math.min(minY, p.getY());
-            maxX = Math.max(maxX, p.getX());
-            maxY = Math.max(maxY, p.getY());
-        }
-        
-        for (Node node : nodeSet) {
-            Vector2D currentPos = pos.get(node);
-            double newX = currentPos.getX() - minX;
-            double newY = currentPos.getY() - minY;
-            pos.put(node, new Vector2D(newX, newY));
-        }
-        
-        double scaleX = width / (maxX - minX);
-        double scaleY = height / (maxY - minY);
-        double scale = Math.min(scaleX, scaleY);
-        
-        for (Node node : nodeSet) {
-            Vector2D currentPos = pos.get(node);
-            double newX = currentPos.getX() * scale;
-            double newY = currentPos.getY() * scale;
-            pos.put(node, new Vector2D(newX, newY));
-        }
-    }*/
+
+    /*
+     * private void updatePosition() {
+     * 
+     * double minX = 0, minY = 0;
+     * double maxX = this.width, maxY = this.height;
+     * 
+     * for (Node node : nodeSet) {
+     * Vector2D p = pos.get(node);
+     * minX = Math.min(minX, p.getX());
+     * minY = Math.min(minY, p.getY());
+     * maxX = Math.max(maxX, p.getX());
+     * maxY = Math.max(maxY, p.getY());
+     * }
+     * 
+     * for (Node node : nodeSet) {
+     * Vector2D currentPos = pos.get(node);
+     * double newX = currentPos.getX() - minX;
+     * double newY = currentPos.getY() - minY;
+     * pos.put(node, new Vector2D(newX, newY));
+     * }
+     * 
+     * double scaleX = width / (maxX - minX);
+     * double scaleY = height / (maxY - minY);
+     * double scale = Math.min(scaleX, scaleY);
+     * 
+     * for (Node node : nodeSet) {
+     * Vector2D currentPos = pos.get(node);
+     * double newX = currentPos.getX() * scale;
+     * double newY = currentPos.getY() * scale;
+     * pos.put(node, new Vector2D(newX, newY));
+     * }
+     * }
+     */
 
     /**
      * methode appliquant l'algorithme de force sur un graphe.
@@ -224,7 +244,7 @@ public class Fruchterman extends AbstractListenableModel{
     public void applicationFruchterman() {
 
         for (int i = 1; i <= iterations; i++) {
-            
+
             // Force de répulsions
             for (Node v : nodeSet) {
                 disp.put(v, new Vector2D(0, 0));
@@ -243,9 +263,9 @@ public class Fruchterman extends AbstractListenableModel{
                 }
             }
 
-             // Force d'attraction
+            // Force d'attraction
             for (Edge e : edgeSet) {
-               
+
                 Node v = e.getSourceNode();
                 Node u = e.getDestinationNode();
 
@@ -262,10 +282,11 @@ public class Fruchterman extends AbstractListenableModel{
 
                 if (Double.isNaN(deltaDivNormDelta.getX()) || Double.isNaN(deltaDivNormDelta.getY())) {
                     System.err.println(" NaN détecté");
-                    System.exit(-1);  
+                    System.exit(-1);
                 }
 
-                Vector2D updateDispV = disp.get(v).subtract(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
+                Vector2D updateDispV = disp.get(v)
+                        .subtract(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
                 disp.put(v, updateDispV);
                 Vector2D updateDispU = disp.get(u).add(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
                 disp.put(u, updateDispU);
@@ -275,16 +296,16 @@ public class Fruchterman extends AbstractListenableModel{
                 Vector2D dispV = disp.get(v);
                 double normVdisp = dispV.getNorm();
                 Vector2D divNormDisp = divNorm(dispV, normVdisp);
-                double minimum = Math.min(normVdisp, temperature); 
-                pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(minimum))); 
+                double minimum = Math.min(normVdisp, temperature);
+                pos.put(v, pos.get(v).add(divNormDisp.scalarMultiply(minimum)));
             }
-        
-            temperature *= 0.999;        
-            fireChangement();   
-             
+
+            temperature *= 0.9998;
+            fireChangement();
+
         }
-        //updatePosition(); 
+        // updatePosition();
         System.out.println("Fin des itérations");
-        
+
     }
 }

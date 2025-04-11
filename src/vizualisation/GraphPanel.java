@@ -2,47 +2,48 @@ package vizualisation;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.List;
 import javax.swing.*;
 
 import org.apache.commons.math3.geometry.euclidean.twod.Vector2D;
 import model.*;
 import observers.ListenerModel;
+import analysis.AnalyseLdveh;
 
 /**
  * GraphPanel est le panneau graphique sur lequel le graphe est dessiné. 
  */
 public class GraphPanel extends JPanel implements ListenerModel, MouseListener, MouseMotionListener, MouseWheelListener {
 
-    private Map<Node, Vector2D> positions; // positions des noeuds composant le graphe.
-    private Set<Edge> edges; // ensemble constitués des aretes du graphe.
-    private double zoomScale = 1.0; // echelle initiale pour le zoom avec la souris.
+    private Graph graph;
+    private Map<Node, Vector2D> positions; // positions des nœuds composant le graphe.
+    private Set<Edge> edges; // ensemble constitué des arêtes du graphe.
+    private double zoomScale = 1.0; // échelle initiale pour le zoom avec la souris.
     private double translateX = 0; 
     private double translateY = 0;
     private Point lastMousePosition = null; // Dernière position de la souris utilisée pour calculer le glissement.
 
     /**
-     * Constructeur du panneau graphique
-     *
+     * Constructeur du panneau graphique.
+     * 
+     * @param graph Le graphe tirée du livre.
      * @param positions Les positions des nœuds.
      * @param edges L'ensemble des arêtes.
      */
-    public GraphPanel(Map<Node, Vector2D> positions, Set<Edge> edges) {
+    public GraphPanel(Graph graph, Map<Node, Vector2D> positions, Set<Edge> edges) {
         super();
+        this.graph = graph;
         this.positions = positions;
         this.edges = edges;
+        this.setBackground(Color.BLACK);
         
-        // ajout des differents ecouteurs.
+        // Ajout des différents écouteurs.
         this.addMouseListener(this);
         this.addMouseMotionListener(this);
         this.addMouseWheelListener(this);
     }
 
-    /**
-     * Gère le zoom avec la molette de la souris ou avec la palette tactile.
-     * @param e L'événement de la molette.
-     */
     @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
         double delta = e.getPreciseWheelRotation();
@@ -54,20 +55,11 @@ public class GraphPanel extends JPanel implements ListenerModel, MouseListener, 
         this.repaint();
     }
 
-    /**
-     * Stocke la position de la souris lors du clic.
-     * @param e L'événement de clic.
-     */
     @Override
     public void mousePressed(MouseEvent e) {
         this.lastMousePosition = e.getPoint();
     }
 
-    /**
-     * Gère le déplacement en recalculant les décalages en fonction du déplacement de la souris.
-     *
-     * @param e L'événement de déplacement.
-     */
     @Override
     public void mouseDragged(MouseEvent e) {
         if (this.lastMousePosition != null) {
@@ -79,15 +71,10 @@ public class GraphPanel extends JPanel implements ListenerModel, MouseListener, 
         }
     }
 
-    /**
-     * methode permettant d'afficher le contenu d'un noeud, lorsqu'un clique est effectué sur celui ci.
-     *
-     * @param e L'événement de clic.
-     */
     @Override
     public void mouseClicked(MouseEvent e) {
         Point clickPoint = e.getPoint();
-        //inversions des transformations pour l'obtention des coordonnées réelles
+        // Inversion des transformations pour obtenir les coordonnées réelles.
         double realX = (clickPoint.getX() - this.translateX) / this.zoomScale;
         double realY = (clickPoint.getY() - this.translateY) / this.zoomScale;
 
@@ -96,9 +83,7 @@ public class GraphPanel extends JPanel implements ListenerModel, MouseListener, 
             double dx = realX - pos.getX();
             double dy = realY - pos.getY();
             double distance = Math.sqrt(dx * dx + dy * dy);
-
-            // detection de la tolerance pour le clic
-            if (distance <= 10) { 
+            if (distance <= 10) { // Détection de la tolérance pour le clic.
                 Node clickedNode = entry.getKey();
                 String title = "Noeud " + clickedNode.getId();
                 String content = clickedNode.getText();
@@ -110,22 +95,12 @@ public class GraphPanel extends JPanel implements ListenerModel, MouseListener, 
 
     @Override
     public void mouseReleased(MouseEvent e) { }
-    
-    /**
-     * methode qui change le curseur fleche en main quand la souris entre dans le composant.
-     *
-     * @param e L'événement d'entrée de la souris.
-     */
+
     @Override
     public void mouseEntered(MouseEvent e) {
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
-    
-    /**
-     * méthode qui établit le curseur par défaut quand la souris sort du composant.
-     *
-     * @param e L'événement de sortie de la souris.
-     */
+
     @Override
     public void mouseExited(MouseEvent e) {
         setCursor(Cursor.getDefaultCursor());
@@ -134,11 +109,6 @@ public class GraphPanel extends JPanel implements ListenerModel, MouseListener, 
     @Override
     public void mouseMoved(MouseEvent e) { }
 
-    /**
-     * Redessine le composant en appelant la méthode drawGraph.
-     *
-     * @param g L'objet Graphics utilisé pour dessiner.
-     */
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -146,9 +116,9 @@ public class GraphPanel extends JPanel implements ListenerModel, MouseListener, 
     }
 
     /**
-     * Applique les transformations de translation et de zoom, puis dessine les arêtes et les nœuds.
+     * méthode permettant de dessiner le graphe sur la vue graphique
      *
-     * @param g2 Le Graphics2D utilisé pour dessiner.
+     * @param g2 Le crayon Graphics2D
      */
     private void drawGraph(Graphics2D g2) {
         g2.translate(this.translateX, this.translateY);
@@ -158,9 +128,9 @@ public class GraphPanel extends JPanel implements ListenerModel, MouseListener, 
     }
 
     /**
-     * methode permettant de dessiner toutes les arêtes du graphe.
+     *méthode permettant de dessiner les aretes du graphe
      *
-     * @param g2 Le Graphics2D utilisé pour le dessin.
+     * @param g2 Le crayon utilisé pour le dessin.
      */
     private void drawEdges(Graphics2D g2) {
         g2.setColor(Color.GRAY);
@@ -178,19 +148,39 @@ public class GraphPanel extends JPanel implements ListenerModel, MouseListener, 
     }
 
     /**
-     *  methode permettant de dessiner les nœuds du graphe
+     * méthode permettant de dessiner les aretes du graphe
      *
      * @param g2 Le Graphics2D utilisé pour dessiner.
      */
     private void drawNodes(Graphics2D g2) {
+        AnalyseLdveh analyse = new AnalyseLdveh(this.graph);
+
+        List<Integer> fightNodes = analyse.getFightNodes();
+        List<Integer> luckyNodes = analyse.getLuckyNodes();
+        List<Integer> objectNodes = analyse.getObjectsNode();
+        List<Integer> userChoiceNodes = analyse.getChoiceNodes();
+        List<Integer> habilityNode = analyse.getHabilityNode();
+
+        
         for (Map.Entry<Node, Vector2D> entry : this.positions.entrySet()) {
             Node node = entry.getKey();
             Vector2D pos = entry.getValue();
             int x = (int) pos.getX();
             int y = (int) pos.getY();
 
-            if (node.getId() == 400) {
+            if (node.getId() == 400 || node.getId() == 1 ) {
+                g2.setColor(Color.MAGENTA);
+            } else if(luckyNodes.contains(node.getId())){
                 g2.setColor(Color.GREEN);
+            } else if (habilityNode.contains(node.getId())) {
+                g2.setColor(new Color(11,83,69));
+            }  
+            else if(objectNodes.contains(node.getId())){
+                g2.setColor(new Color(118,68,138));
+            } else if (userChoiceNodes.contains(node.getId())) {
+                g2.setColor(new Color(26,82,118));
+            } else if(fightNodes.contains(node.getId())) {
+                g2.setColor(Color.ORANGE);
             } else if (node.getEdges().isEmpty()) {
                 g2.setColor(Color.RED);
             } else {

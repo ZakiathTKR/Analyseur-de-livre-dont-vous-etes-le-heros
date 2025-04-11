@@ -4,7 +4,6 @@
   <property name="build.dir" value="build"/>
   <property name="lib.dir" value="lib"/>
 
-  <!-- Vérification des methodes manquantes -->
   <condition property="show.help">
     <or>
       <not><isset property="file"/></not>
@@ -12,18 +11,17 @@
     </or>
   </condition>
 
-  <!-- Classpath pour les fichiers .jar -->
+
   <path id="classpath">
     <fileset dir="${lib.dir}" includes="*.jar"/>
     <pathelement location="${build.dir}"/>
   </path>
 
-  <!-- Nettoyage du répertoire build -->
-  <target name="init" description="Nettoyage du build">
+
+  <target name="init" description="suppression Build">
     <delete dir="${build.dir}"/>
   </target>
 
-  <!-- Compilation -->
   <target name="compile" description="Compilation">
     <mkdir dir="${build.dir}"/>
     <javac srcdir="${src.dir}" destdir="${build.dir}" debug="on" includeantruntime="false">
@@ -31,35 +29,30 @@
     </javac>
   </target>
 
-  <!-- Message d'aide si file ou mode manquent -->
+
   <target name="help" if="show.help">
     <echo>
       ========================================================
       Vous devez fournir un fichier et un mode d'exécution.
       Exemple d'utilisation :
       
-          ant -Dfile=books/votre-livre.txt -Dmode=visualisation
+          ant run -Dfile=books/votre-livre.txt -Dmode=votreMode
 
       Livres Disponibles : 
 
-
         * le-labyrinthe-de-la-mort
         * le-voleur-d-ames
-        * aventure-ambigue (livres pour des tests avec moins de 400 noeuds)
-        * testBook (livres pour des tests avec moins de 400 noeuds)
-
 
       Modes possibles :
 
-          analyse        :  pour lancer les analyses
-          visualisation  :  pour voir le graphe
+          analyse        :  pour lancer les analyses.
+          visualisation  :  pour voir le graphe.
   
       ========================================================
     </echo>
   </target>
 
-  <!-- Exécution -->
-  <target name="run" depends="help,compile" unless="show.help" description="exécution">
+  <target name="run" depends="help,compile" unless="show.help" description="Exécution fichier main">
     <java classname="main.Main" fork="true">
       <classpath refid="classpath"/>
       <arg value="${file}"/>
@@ -67,11 +60,21 @@
     </java>
   </target>
 
-  <!-- Génération de la javadoc -->
-  <target name="javadoc" description="documentation JavaDoc">
+  <target name="javadoc" description="Documentation Java">
     <javadoc sourcepath="${src.dir}" destdir="doc" classpathref="classpath">
       <fileset dir="${src.dir}" includes="**/*.java"/>
     </javadoc>
   </target>
+
+<target name="jar" depends="compile" description="Création du JAR exécutable">
+    <mkdir dir="${lib.dir}"/>
+    <jar destfile="${lib.dir}/analyseur-de-ldveh.jar" basedir="${build.dir}">
+        <manifest>
+            <attribute name="Main-Class" value="main.Main"/>
+            <attribute name="Class-Path" value="commons-math3-3.6.1.jar"/>
+        </manifest>
+    </jar>
+</target>
+
 
 </project>
