@@ -269,7 +269,11 @@ public class Fruchterman extends AbstractListenableModel {
                 Node v = e.getSourceNode();
                 Node u = e.getDestinationNode();
 
-                Vector2D delta = pos.get(v).subtract(pos.get(u));
+                Vector2D delta;
+                if(pos.get(u)== null || pos.get(v)==null ){
+                     
+                    continue;
+                    }else{delta = pos.get(v).subtract(pos.get(u));}
                 double normDelta = delta.getNorm();
 
                 Vector2D deltaDivNormDelta = divNorm(delta, normDelta);
@@ -288,7 +292,12 @@ public class Fruchterman extends AbstractListenableModel {
                 Vector2D updateDispV = disp.get(v)
                         .subtract(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
                 disp.put(v, updateDispV);
-                Vector2D updateDispU = disp.get(u).add(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
+                Vector2D updateDispU;
+                if(pos.get(u)== null){
+                    continue;   
+                }else{
+                 updateDispU = disp.get(u).add(deltaDivNormDelta.scalarMultiply(attractiveForce(normDelta)));
+                }
                 disp.put(u, updateDispU);
             }
 

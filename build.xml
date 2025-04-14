@@ -28,6 +28,42 @@
       <classpath refid="classpath"/>
     </javac>
   </target>
+  
+    <target name="test" description="Exécution" depends="compile">
+    <!-- Exécution de la première classe -->
+    <java classname="unitTests.EdgeTest" fork="true">
+        <classpath refid="classpath"/>
+    </java>
+    <echo>***************************
+    
+    </echo>
+    <!-- Exécution de la deuxième classe -->
+    <java classname="unitTests.FruchtermanTest" fork="true">
+        <classpath refid="classpath"/>
+    </java>
+    <echo>***************************
+    
+    </echo>
+      <!-- Exécution de la deuxième classe -->
+    <java classname="unitTests.GraphTest" fork="true">
+        <classpath refid="classpath"/>
+    </java>
+  <echo>***************************
+    
+    </echo>
+     <!-- Exécution de la deuxième classe -->
+    <java classname="unitTests.NodeTest" fork="true">
+        <classpath refid="classpath"/>
+    </java>
+    <echo>***************************
+    
+    </echo>
+     <!-- Exécution de la deuxième classe -->
+    <java classname="unitTests.TxtParserTest" fork="true">
+        <classpath refid="classpath"/>
+    </java>
+
+</target>
 
 
   <target name="help" if="show.help">
@@ -47,6 +83,7 @@
 
           analyse        :  pour lancer les analyses.
           visualisation  :  pour voir le graphe.
+          jeux           :  pour jouer
   
       ========================================================
     </echo>
