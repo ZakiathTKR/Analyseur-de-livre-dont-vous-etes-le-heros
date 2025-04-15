@@ -101,6 +101,7 @@ public class Main {
             Node currentNode = jeux.get(currentNodeId);
             
             System.out.println("****************");
+            System.out.println("Node : " + currentNodeId);
             System.out.println("Description : " + currentNode.getText());
             System.out.println("****************");
         
