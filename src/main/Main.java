@@ -92,13 +92,13 @@ public class Main {
                 System.out.println(" * " + object);
             }
         }
-        else if (mode.equalsIgnoreCase("jeux")) {
+        else if (mode.equalsIgnoreCase("jeu")) {
             Scanner scanner = new Scanner(System.in);
-            Map<Integer, Node> jeux = graph.getAllNode();
+            Map<Integer, Node> game = graph.getAllNode();
             
             
             int currentNodeId = 1;
-            Node currentNode = jeux.get(currentNodeId);
+            Node currentNode = game.get(currentNodeId);
             
             System.out.println("****************");
             System.out.println("Node : " + currentNodeId);
@@ -139,7 +139,7 @@ public class Main {
                     
                     
                     currentNodeId = chosenNodeId;
-                    currentNode = jeux.get(currentNodeId);
+                    currentNode = game.get(currentNodeId);
                     
                     System.out.println("****************");
                     System.out.println("Node : " + currentNodeId);
@@ -186,7 +186,7 @@ public class Main {
                 System.out.println("Une exception s'est levée : " + e.getMessage()); 
             }
         }else {
-            System.out.println("Mode non reconnu. Utilisez 'visualisation' ou 'analyse' ou 'jeux'.");
+            System.out.println("Mode non reconnu. Utilisez 'visualisation' ou 'analyse' ou 'jeu.");
         }
 
     }

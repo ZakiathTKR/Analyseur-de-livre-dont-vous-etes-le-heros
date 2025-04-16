@@ -1,5 +1,6 @@
 <project name="analyseur-de-ldveh" default="run" basedir=".">
 
+<!-- définition des propriétés-->
   <property name="src.dir" value="src"/>
   <property name="build.dir" value="build"/>
   <property name="lib.dir" value="lib"/>
@@ -11,61 +12,58 @@
     </or>
   </condition>
 
-
+<!--pour les fichiers .jar-->
   <path id="classpath">
     <fileset dir="${lib.dir}" includes="*.jar"/>
     <pathelement location="${build.dir}"/>
   </path>
 
-
+<!--Suppression du contenu du repertoire build-->
   <target name="init" description="suppression Build">
     <delete dir="${build.dir}"/>
   </target>
 
+<!--compilation des classes-->
   <target name="compile" description="Compilation">
     <mkdir dir="${build.dir}"/>
     <javac srcdir="${src.dir}" destdir="${build.dir}" debug="on" includeantruntime="false">
       <classpath refid="classpath"/>
     </javac>
   </target>
-  
+<!--Lancement des tests unitaires-->
     <target name="test" description="Exécution" depends="compile">
-    <!-- Exécution de la première classe -->
     <java classname="unitTests.EdgeTest" fork="true">
         <classpath refid="classpath"/>
     </java>
     <echo>***************************
     
     </echo>
-    <!-- Exécution de la deuxième classe -->
+
     <java classname="unitTests.FruchtermanTest" fork="true">
         <classpath refid="classpath"/>
     </java>
     <echo>***************************
     
     </echo>
-      <!-- Exécution de la deuxième classe -->
     <java classname="unitTests.GraphTest" fork="true">
         <classpath refid="classpath"/>
     </java>
   <echo>***************************
     
     </echo>
-     <!-- Exécution de la deuxième classe -->
     <java classname="unitTests.NodeTest" fork="true">
         <classpath refid="classpath"/>
     </java>
     <echo>***************************
     
     </echo>
-     <!-- Exécution de la deuxième classe -->
     <java classname="unitTests.TxtParserTest" fork="true">
         <classpath refid="classpath"/>
     </java>
 
 </target>
 
-
+<!--affichage de l'aide d'execution-->
   <target name="help" if="show.help">
     <echo>
       ========================================================
@@ -83,7 +81,7 @@
 
           analyse        :  pour lancer les analyses.
           visualisation  :  pour voir le graphe.
-          jeux           :  pour jouer
+          jeu            :  pour jouer
   
       ========================================================
     </echo>
@@ -96,13 +94,13 @@
       <arg value="${mode}"/>
     </java>
   </target>
-
+<!--lancement de la java documentation-->
   <target name="javadoc" description="Documentation Java">
     <javadoc sourcepath="${src.dir}" destdir="doc" classpathref="classpath">
       <fileset dir="${src.dir}" includes="**/*.java"/>
     </javadoc>
   </target>
-
+<!--Creation du fichier analyseur-de-ldveh.jar dans le lib-->
 <target name="jar" depends="compile" description="Création du JAR exécutable">
     <mkdir dir="${lib.dir}"/>
     <jar destfile="${lib.dir}/analyseur-de-ldveh.jar" basedir="${build.dir}">

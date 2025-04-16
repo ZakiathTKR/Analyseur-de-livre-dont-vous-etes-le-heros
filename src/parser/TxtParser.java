@@ -9,6 +9,7 @@ import model.*;
 /**
  * La classe TxtParser réalise le parsage d'un fichier texte pour construire un graphe
  * en détectant les noeuds et les liens entre ces noeuds.
+ * @author Bright Gle
  */
 public class TxtParser {
 
