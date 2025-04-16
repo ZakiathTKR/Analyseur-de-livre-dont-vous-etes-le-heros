@@ -43,7 +43,7 @@ public class Main {
         if (mode.equalsIgnoreCase("visualisation")) {   
 
             try {
-                Fruchterman fruchterman = new Fruchterman(width, height, graph, 1500, 0.997);
+                Fruchterman fruchterman = new Fruchterman(width, height, graph, 50, 0.997);
                 new Windows(fruchterman);
                 fruchterman.applicationFruchterman();
             } catch (Exception e) {
@@ -168,8 +168,13 @@ public class Main {
             scanner.close();
 
             
-            System.out.println("Votre parcours s'affichera sous forme de graphe dans 3 secondes "); 
-            Thread.sleep(3000);
+            System.out.println("Votre parcours s'affichera sous forme de graphe dans 3 secondes ");
+
+            try{
+                Thread.sleep(3000);
+            } catch (InterruptedException e){
+                System.out.println("Une exception s'est levée : " + e.getMessage()); 
+            }
 
 
             
