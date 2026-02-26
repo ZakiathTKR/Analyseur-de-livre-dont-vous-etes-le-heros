@@ -43,7 +43,7 @@ public class Main {
         if (mode.equalsIgnoreCase("visualisation")) {   
 
             try {
-                Fruchterman fruchterman = new Fruchterman(width, height, graph, 5000, 0.9999);
+                Fruchterman fruchterman = new Fruchterman(width, height, graph, 1500, 0.2);
                 new Windows(fruchterman);
                 fruchterman.applicationFruchterman();
             } catch (Exception e) {
@@ -179,7 +179,7 @@ public class Main {
 
             
             try {
-                Fruchterman applyFruchterman = new Fruchterman(width, height, graph1, 1, 0.9998); 
+                Fruchterman applyFruchterman = new Fruchterman(width, height, graph1, 1000, 0.9998); 
                 applyFruchterman.applicationFruchterman();
                 new Windows(applyFruchterman);
             } catch (Exception e) {
